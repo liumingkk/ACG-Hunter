@@ -86,7 +86,7 @@ def execute(argv):
             "Research: search, character, person, aliases, search-raw, google, wiki, moegirl, baike\n"
             "Accounts: bangumi, pixiv, bangumi-login, pixiv-login\n"
             "Media: books, dmhy, video, video-install, download\n"
-            "Tools: doctor, mcp serve, vpn-status, vpn-ensure, vpn-run\n"
+            "Tools: config, doctor, mcp serve, vpn-status, vpn-ensure, vpn-run\n"
             "Use acgh COMMAND --help for details. Account setup and video-install are interactive utilities."
         )
         return 0
@@ -138,8 +138,13 @@ def main(argv=None):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     try:
+        args = sys.argv[1:] if argv is None else argv
+        if args and args[0] == "config":
+            from .core.backup import dispatch
+
+            return emit(dispatch(args[1:]))
         configure_network(settings())
-        return execute(sys.argv[1:] if argv is None else argv)
+        return execute(args)
     except HTTPError as e:
         return emit(dict(status="error", http=e.code))
     except (sqlite3.Error, ValueError, HTTPException, OSError, LookupError, TypeError) as e:

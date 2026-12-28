@@ -1,9 +1,11 @@
 """Build a self-contained WorkBuddy bundle from tracked code and adapter documents."""
 
 import argparse
-import tomllib
+import json
 import zipfile
 from pathlib import Path
+
+from bundle import semver, version_at, write_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER = ROOT / "integrations/workbuddy"
@@ -29,7 +31,7 @@ LAUNCHERS = {
 
 def build(folder):
     folder.mkdir(parents=True, exist_ok=True)
-    version = tomllib.loads((ROOT / "pyproject.toml").read_text("utf8"))["project"]["version"]
+    version = version_at(ROOT)
     output = folder / f"acg-hunter-workbuddy-{version}.zip"
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for parent, sub, extensions in [
@@ -38,7 +40,15 @@ def build(folder):
         ]:
             for f in sorted(parent.rglob("*")):
                 if f.suffix in extensions and f.is_file() and not f.is_symlink():
-                    z.write(f, "acg-hunter/" + sub + f.relative_to(parent).as_posix())
+                    name = sub + f.relative_to(parent).as_posix()
+                    data = f.read_bytes()
+                    if name == ".codebuddy-plugin/plugin.json":
+                        meta = json.loads(data)
+                        meta["version"] = semver(version)
+                        data = json.dumps(meta, ensure_ascii=False, indent=2).encode()
+                    write_entry(z, "acg-hunter/" + name, data)
+        for name in ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "compliance/SBOM.spdx.json"]:
+            write_entry(z, "acg-hunter/" + name, (ROOT / name).read_bytes())
         for name, command in LAUNCHERS.items():
             level = name.count("/")
             launcher = f"""from pathlib import Path
@@ -47,12 +57,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[{level}]/'lib'))
 from acg_hunter.cli import main
 raise SystemExit(main(['{command}',*sys.argv[1:]]))
 """
-            z.writestr("acg-hunter/" + name + ".py", launcher)
+            write_entry(z, "acg-hunter/" + name + ".py", launcher)
         for folder, service, script in [
             ("bangumi-api", "bangumi", "bangumi_auth"),
             ("pixiv", "pixiv", "pixiv_client"),
         ]:
-            z.writestr(
+            write_entry(
+                z,
                 f"acg-hunter/skills/{folder}/scripts/setup-{service}.cmd",
                 '@echo off\r\nchcp 65001 >nul\r\npython -B -X utf8 "%~dp0'
                 + script

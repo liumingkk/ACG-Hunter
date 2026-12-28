@@ -1,0 +1,998 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "acg-hunter-2.0.0rc2",
+  "documentNamespace": "https://spdx.org/spdxdocs/acg-hunter-e2a1dfb0-e3a7-5def-a2e2-787f4c7bf533",
+  "creationInfo": {
+    "created": "2026-12-28T16:06:00Z",
+    "creators": [
+      "Tool: acg-hunter-sbom-1"
+    ]
+  },
+  "packages": [
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-acg-hunter",
+      "name": "acg-hunter",
+      "versionInfo": "2.0.0rc2",
+      "downloadLocation": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0"
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-hatchling-1.33.0",
+      "name": "hatchling",
+      "versionInfo": "1.33.0",
+      "downloadLocation": "https://pypi.org/project/hatchling/1.33.0/",
+      "licenseDeclared": "MIT",
+      "comment": "build metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/hatchling@1.33.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-packaging-26.4",
+      "name": "packaging",
+      "versionInfo": "26.4",
+      "downloadLocation": "https://pypi.org/project/packaging/26.4/",
+      "licenseDeclared": "Apache-2.0 OR BSD-2-Clause",
+      "comment": "build metadata: Apache-2.0 OR BSD-2-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/packaging@26.4"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pathspec-1.1.1",
+      "name": "pathspec",
+      "versionInfo": "1.1.1",
+      "downloadLocation": "https://pypi.org/project/pathspec/1.1.1/",
+      "licenseDeclared": "MPL-2.0",
+      "comment": "build metadata: MPL-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pathspec@1.1.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pluggy-1.7.0",
+      "name": "pluggy",
+      "versionInfo": "1.7.0",
+      "downloadLocation": "https://pypi.org/project/pluggy/1.7.0/",
+      "licenseDeclared": "MIT",
+      "comment": "build metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pluggy@1.7.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-tomlkit-0.15.3",
+      "name": "tomlkit",
+      "versionInfo": "0.15.3",
+      "downloadLocation": "https://pypi.org/project/tomlkit/0.15.3/",
+      "licenseDeclared": "MIT",
+      "comment": "build metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/tomlkit@0.15.3"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-trove-classifiers-2026.9.21.13",
+      "name": "trove-classifiers",
+      "versionInfo": "2026.9.21.13",
+      "downloadLocation": "https://pypi.org/project/trove-classifiers/2026.9.21.13/",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "build metadata: Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/trove-classifiers@2026.9.21.13"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-annotated-types-0.9.0",
+      "name": "annotated-types",
+      "versionInfo": "0.9.0",
+      "downloadLocation": "https://pypi.org/project/annotated-types/0.9.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/annotated-types@0.9.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-anyio-4.16.0",
+      "name": "anyio",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "https://pypi.org/project/anyio/4.16.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/anyio@4.16.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-attrs-26.1.0",
+      "name": "attrs",
+      "versionInfo": "26.1.0",
+      "downloadLocation": "https://pypi.org/project/attrs/26.1.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/attrs@26.1.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-certifi-2026.11.20",
+      "name": "certifi",
+      "versionInfo": "2026.11.20",
+      "downloadLocation": "https://pypi.org/project/certifi/2026.11.20/",
+      "licenseDeclared": "MPL-2.0",
+      "comment": "mcp metadata: MPL-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/certifi@2026.11.20"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-cffi-2.1.1",
+      "name": "cffi",
+      "versionInfo": "2.1.1",
+      "downloadLocation": "https://pypi.org/project/cffi/2.1.1/",
+      "licenseDeclared": "MIT-0",
+      "comment": "mcp metadata: MIT-0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/cffi@2.1.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-click-8.5.1",
+      "name": "click",
+      "versionInfo": "8.5.1",
+      "downloadLocation": "https://pypi.org/project/click/8.5.1/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/click@8.5.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-cryptography-51.0.1",
+      "name": "cryptography",
+      "versionInfo": "51.0.1",
+      "downloadLocation": "https://pypi.org/project/cryptography/51.0.1/",
+      "licenseDeclared": "Apache-2.0 OR BSD-3-Clause",
+      "comment": "mcp metadata: Apache-2.0 OR BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/cryptography@51.0.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-h11-0.16.0",
+      "name": "h11",
+      "versionInfo": "0.16.0",
+      "downloadLocation": "https://pypi.org/project/h11/0.16.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/h11@0.16.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-httpcore-1.0.9",
+      "name": "httpcore",
+      "versionInfo": "1.0.9",
+      "downloadLocation": "https://pypi.org/project/httpcore/1.0.9/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/httpcore@1.0.9"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-httpx-0.29.0",
+      "name": "httpx",
+      "versionInfo": "0.29.0",
+      "downloadLocation": "https://pypi.org/project/httpx/0.29.0/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/httpx@0.29.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-httpx-sse-0.4.3",
+      "name": "httpx-sse",
+      "versionInfo": "0.4.3",
+      "downloadLocation": "https://pypi.org/project/httpx-sse/0.4.3/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/httpx-sse@0.4.3"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-idna-3.22",
+      "name": "idna",
+      "versionInfo": "3.22",
+      "downloadLocation": "https://pypi.org/project/idna/3.22/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/idna@3.22"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-jsonschema-4.26.0",
+      "name": "jsonschema",
+      "versionInfo": "4.26.0",
+      "downloadLocation": "https://pypi.org/project/jsonschema/4.26.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/jsonschema@4.26.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-jsonschema-specifications-2025.9.1",
+      "name": "jsonschema-specifications",
+      "versionInfo": "2025.9.1",
+      "downloadLocation": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/jsonschema-specifications@2025.9.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-mcp-1.30.0",
+      "name": "mcp",
+      "versionInfo": "1.30.0",
+      "downloadLocation": "https://pypi.org/project/mcp/1.30.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/mcp@1.30.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pycparser-3.12",
+      "name": "pycparser",
+      "versionInfo": "3.12",
+      "downloadLocation": "https://pypi.org/project/pycparser/3.12/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pycparser@3.12"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pydantic-2.14.4",
+      "name": "pydantic",
+      "versionInfo": "2.14.4",
+      "downloadLocation": "https://pypi.org/project/pydantic/2.14.4/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pydantic@2.14.4"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pydantic-core-2.50.5",
+      "name": "pydantic-core",
+      "versionInfo": "2.50.5",
+      "downloadLocation": "https://pypi.org/project/pydantic-core/2.50.5/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pydantic-core@2.50.5"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pydantic-settings-2.16.4",
+      "name": "pydantic-settings",
+      "versionInfo": "2.16.4",
+      "downloadLocation": "https://pypi.org/project/pydantic-settings/2.16.4/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pydantic-settings@2.16.4"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pyjwt-2.15.1",
+      "name": "pyjwt",
+      "versionInfo": "2.15.1",
+      "downloadLocation": "https://pypi.org/project/pyjwt/2.15.1/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pyjwt@2.15.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-python-dotenv-1.2.5",
+      "name": "python-dotenv",
+      "versionInfo": "1.2.5",
+      "downloadLocation": "https://pypi.org/project/python-dotenv/1.2.5/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/python-dotenv@1.2.5"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-python-multipart-0.0.37",
+      "name": "python-multipart",
+      "versionInfo": "0.0.37",
+      "downloadLocation": "https://pypi.org/project/python-multipart/0.0.37/",
+      "licenseDeclared": "Apache-2.0",
+      "comment": "mcp metadata: Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/python-multipart@0.0.37"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-pywin32-312",
+      "name": "pywin32",
+      "versionInfo": "312",
+      "downloadLocation": "https://pypi.org/project/pywin32/312/",
+      "licenseDeclared": "NOASSERTION",
+      "comment": "mcp metadata: PSF",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pywin32@312"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-referencing-0.37.0",
+      "name": "referencing",
+      "versionInfo": "0.37.0",
+      "downloadLocation": "https://pypi.org/project/referencing/0.37.0/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/referencing@0.37.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-rpds-py-2026.12.2",
+      "name": "rpds-py",
+      "versionInfo": "2026.12.2",
+      "downloadLocation": "https://pypi.org/project/rpds-py/2026.12.2/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/rpds-py@2026.12.2"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-rpds-py-2026.9.1",
+      "name": "rpds-py",
+      "versionInfo": "2026.9.1",
+      "downloadLocation": "https://pypi.org/project/rpds-py/2026.9.1/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/rpds-py@2026.9.1"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-sse-starlette-5.0.0",
+      "name": "sse-starlette",
+      "versionInfo": "5.0.0",
+      "downloadLocation": "https://pypi.org/project/sse-starlette/5.0.0/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/sse-starlette@5.0.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-starlette-1.11.2",
+      "name": "starlette",
+      "versionInfo": "1.11.2",
+      "downloadLocation": "https://pypi.org/project/starlette/1.11.2/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/starlette@1.11.2"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-typing-extensions-4.16.0",
+      "name": "typing-extensions",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "licenseDeclared": "PSF-2.0",
+      "comment": "mcp metadata: PSF-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/typing-extensions@4.16.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-typing-inspection-0.4.5",
+      "name": "typing-inspection",
+      "versionInfo": "0.4.5",
+      "downloadLocation": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "licenseDeclared": "MIT",
+      "comment": "mcp metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/typing-inspection@0.4.5"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-uvicorn-0.58.0",
+      "name": "uvicorn",
+      "versionInfo": "0.58.0",
+      "downloadLocation": "https://pypi.org/project/uvicorn/0.58.0/",
+      "licenseDeclared": "BSD-3-Clause",
+      "comment": "mcp metadata: BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/uvicorn@0.58.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-libtorrent-2.1.3",
+      "name": "libtorrent",
+      "versionInfo": "2.1.3",
+      "downloadLocation": "https://pypi.org/project/libtorrent/2.1.3/",
+      "licenseDeclared": "NOASSERTION",
+      "comment": "media metadata: BSD",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/libtorrent@2.1.3"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-mediabunny-1.66.8",
+      "name": "mediabunny",
+      "versionInfo": "1.66.8",
+      "downloadLocation": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz",
+      "licenseDeclared": "MPL-2.0",
+      "comment": "media metadata: MPL-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/mediabunny@1.66.8"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-nodejs-wheel-binaries-24.19.0",
+      "name": "nodejs-wheel-binaries",
+      "versionInfo": "24.19.0",
+      "downloadLocation": "https://pypi.org/project/nodejs-wheel-binaries/24.19.0/",
+      "licenseDeclared": "MIT",
+      "comment": "media metadata: MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/nodejs-wheel-binaries@24.19.0"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-yt-dlp-2026.12.12",
+      "name": "yt-dlp",
+      "versionInfo": "2026.12.12",
+      "downloadLocation": "https://pypi.org/project/yt-dlp/2026.12.12/",
+      "licenseDeclared": "Unlicense",
+      "comment": "media metadata: Unlicense",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/yt-dlp@2026.12.12"
+        }
+      ]
+    },
+    {
+      "filesAnalyzed": false,
+      "copyrightText": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "SPDXID": "SPDXRef-yt-dlp-ejs-0.9.0",
+      "name": "yt-dlp-ejs",
+      "versionInfo": "0.9.0",
+      "downloadLocation": "https://pypi.org/project/yt-dlp-ejs/0.9.0/",
+      "licenseDeclared": "Unlicense AND MIT AND ISC",
+      "comment": "media metadata: Unlicense AND MIT AND ISC",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/yt-dlp-ejs@0.9.0"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-hatchling-1.33.0",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-packaging-26.4",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pathspec-1.1.1",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pluggy-1.7.0",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-tomlkit-0.15.3",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-trove-classifiers-2026.9.21.13",
+      "relationshipType": "BUILD_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-annotated-types-0.9.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-anyio-4.16.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-attrs-26.1.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-certifi-2026.11.20",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-cffi-2.1.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-click-8.5.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-cryptography-51.0.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-h11-0.16.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-httpcore-1.0.9",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-httpx-0.29.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-httpx-sse-0.4.3",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-idna-3.22",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-jsonschema-4.26.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-jsonschema-specifications-2025.9.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-mcp-1.30.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pycparser-3.12",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pydantic-2.14.4",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pydantic-core-2.50.5",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pydantic-settings-2.16.4",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pyjwt-2.15.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-python-dotenv-1.2.5",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-python-multipart-0.0.37",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-pywin32-312",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-referencing-0.37.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-rpds-py-2026.12.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-rpds-py-2026.9.1",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-sse-starlette-5.0.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-starlette-1.11.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-typing-extensions-4.16.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-typing-inspection-0.4.5",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-uvicorn-0.58.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-libtorrent-2.1.3",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-mediabunny-1.66.8",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-nodejs-wheel-binaries-24.19.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-yt-dlp-2026.12.12",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    },
+    {
+      "spdxElementId": "SPDXRef-yt-dlp-ejs-0.9.0",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF",
+      "relatedSpdxElement": "SPDXRef-acg-hunter"
+    }
+  ]
+}

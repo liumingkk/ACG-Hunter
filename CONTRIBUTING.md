@@ -1,20 +1,28 @@
-# Development
+# Development and release
 
-Use Python 3.11+ and uv. Run from the repository root.
+Use Python 3.11+, Git, uv 0.14.0 and Ruff 0.17.8. The runtime version in `src/acg_hunter/__init__.py` drives Hatchling, the CLI and the WorkBuddy manifest. The release tag for `2.0.0rc2` is `v2.0.0-rc.2`.
 
 ```sh
 uv sync --locked --extra mcp
+ruff check src tests scripts
+ruff format --check src tests scripts
 uv run --no-sync python scripts/check.py
-uvx ruff@0.17.8 check src tests scripts
-uvx ruff@0.17.8 format --check src tests scripts
-uv build
-python scripts/build_workbuddy.py
-python scripts/package_source.py
-python scripts/audit.py
+python scripts/sbom.py --check
 ```
 
-The source ZIP command requires a Git working tree. It includes non-ignored untracked files, so review `git status --short --untracked-files=all` first. The wheel and source archive are built by Hatchling. Do not publish until licensing and private-data review are complete.
+Tests use temporary settings and synthetic responses. Windows users with the separate media runtime can pass `--video` to `scripts/check.py`. Never use real credentials, private responses or paid searches as fixtures. Keep MCP read-only. Test schema and adapter changes together.
 
-Tests use isolated processes and mock account writes. Pass `--video` to scripts/check.py on a Windows machine with the separate runtime installed to exercise generated MP4 fixtures. Do not use real tokens, personal screenshots, captured pages, account IDs or paid API queries as fixtures.
+## Local release
 
-Keep provider changes local to the provider. Extend the unified schema and adapters with tests. Do not add unrestricted command execution to MCP. Document network calls, stored state and permission changes.
+Populate the build cache with `uv build` on a trusted machine. Keep the build dependencies pinned in `compliance/DEPENDENCY_LICENSES.json` available to uv. Run from a clean checkout with Git and uv on PATH. The commands below write to new directories.
+
+```sh
+uv run --no-sync python scripts/release.py --candidate --out dist/preflight
+uv run --no-sync python scripts/smoke_wheel.py dist/preflight --offline
+```
+
+After verification, create the matching local tag once. For an existing tag, check it out first. Run `uv run --no-sync python scripts/release.py --out dist/verified` and `uv run --no-sync python scripts/smoke_wheel.py dist/verified --offline`. Omit `--offline` on the smoke check only when dependency downloads are intended. The smoke test installs a bare wheel, restores the locked MCP dependencies in the temporary environment, then installs the same wheel with the MCP extra and connects over stdio.
+
+The release command requires a clean Git tree and checks tag identity. It exports only regular committed blobs and builds twice offline under the commit timestamp. It checks the four archives, compares SHA-256 digests and emits a package inventory, BUILD.json and SHA256SUMS.txt. Verify against a trusted copy of the manifest. Reproduction was tested with identical tools on one host. `scripts/package_source.py` requires clean HEAD. `scripts/build_workbuddy.py` alone is for development and reads working files.
+
+Review [provenance](compliance/PROVENANCE.md) and pending [licensing checks](compliance/LICENSE_AUDIT.md) before public distribution. No upload is part of the build.

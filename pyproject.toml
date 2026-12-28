@@ -1,10 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
 name = "acg-hunter"
-version = "2.0.0rc1"
+dynamic = ["version"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 description = "Multilingual ACGN research, collections and media tools"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -16,11 +18,14 @@ mcp = ["mcp>=1.13,<2"]
 [project.scripts]
 acgh = "acg_hunter.cli:main"
 
+[tool.hatch.version]
+path = "src/acg_hunter/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/acg_hunter"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/integrations", "/tests", "/scripts", "/*.md", "/docs", "/uv.lock", "/config.example.toml"]
+include = ["/src", "/integrations", "/tests", "/scripts", "/*.md", "/docs", "/compliance", "/uv.lock", "/config.example.toml"]
 
 [tool.ruff]
 line-length = 104

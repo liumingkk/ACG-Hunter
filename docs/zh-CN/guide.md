@@ -43,3 +43,15 @@ acgh download cancel 1
 ## MCP
 
 默认七个工具提供环境检查、角色别名、综合搜索、Bangumi 搜索、Pixiv 搜索、视频搜索和动漫花园搜索。`acgh mcp serve --personal` 额外开放在看进度、Pixiv 公开或私密收藏两个只读工具，仅供可信客户端。MCP 不提供本地文件写入、账户修改、命令执行或任意地址请求。客户端能看到所有返回数据，查询可能调用第三方搜索服务。
+
+## 备份与恢复
+
+```powershell
+acgh config backup .\mine.acgh-backup.json
+acgh config restore .\mine.acgh-backup.json
+acgh config restore .\mine.acgh-backup.json --apply
+```
+
+备份只读取 `ACGH_CONFIG` 指定的文件或默认数据目录中的 `config.toml`，仅保存 proxy、vault、limit 三项。缺文件时导出默认值。命令不会导出环境覆盖、令牌、注释、数据库、下载队列或运行时，也不会覆盖已存在的备份。代理地址可能暴露内网信息，请将备份留在仓库外。
+
+恢复默认预览。只对自己信任的备份使用 `--apply`。覆盖已有设置前会生成可再次 restore 的回退文件，路径见 `rollback`。新配置使用原子替换，原注释和排版不会保留。无效配置会中止操作，请先单独保留并移开损坏文件。校验值只检查内容完整性。恢复后环境变量仍有优先权。

@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
 
-**2.0.0rc1** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
+**2.0.0rc2** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
 
 ## 五分钟上手
 
@@ -34,6 +34,8 @@
 
 `acgh --help` 列出各入口。`acgh search` 按来源返回统一的候选字段并按链接去重。候选不代表已核实结论。Google 路径可能使用已配置的 Serper 额度，`--stage primary` 仅查询 Bangumi 和萌娘百科。
 
+本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
+
 ## 客户端与发布
 
 - [WorkBuddy](integrations/workbuddy/) 使用 `python scripts/build_workbuddy.py` 生成的 ZIP，其中包含独立运行所需的核心代码和旧命令入口。源码模板目录不可单独安装。仓库未包含个人头像或账户数据。
@@ -46,4 +48,4 @@
 
 视频依赖和 BT 引擎的自动适配面向 Windows x64。视频使用 Mediabunny 复制音视频轨道，不依赖 FFmpeg。iKuuu 客户端控制和系统凭据管理器仅支持 Windows。跨平台测试已写入 CI，其他系统上的实际兼容性以运行结果为准。
 
-当前为本地候选发布版，未选定代码许可证。公开分发前需由权利人确定授权范围并核查第三方条款。
+当前为本地候选发布版。可授权的原创代码采用 [Apache-2.0](LICENSE)。见[许可审查](compliance/LICENSE_AUDIT.md)、[来源记录](compliance/PROVENANCE.md)和[软件物料清单](compliance/SBOM.spdx.json)。公开前仍需补齐历史来源核查。

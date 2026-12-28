@@ -1,0 +1,11 @@
+# RC2 来源记录
+
+| 范围 | 可核对依据 | 尚需确认 |
+| --- | --- | --- |
+| 核心、适配器、文档、测试 | 本地 `v2.0.0-rc.1` 来自与既有源码 ZIP 逐文件比对的 96 个文件。RC2 差异可用 `git diff v2.0.0-rc.1 v2.0.0-rc.2` 复核 | RC1 以前缺少逐次提交和贡献者签署记录。历史代码、别名表、技能说明的授权需由权利人逐项确认 |
+| 分段下载 | [Ghost Downloader 3](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/LICENSE) 为设计参考，许可文件标为 GPL v3。检查 `downloaders/transfer.py` 等本地文件 | 归档未打包该上游项目。功能相似度和文件名检查不足以排除历史代码移植 |
+| 视频处理 | [VideoDown](https://github.com/kamiertop/videodown/blob/main/LICENSE) 为流程参考，许可文件标为 PolyForm Strict 1.0.0。检查 `video/` 下的 Python 和 CJS | 暂无上游代码再许可证明。公开发布之前复核旧实现和脚本，来源不明部分隔离、替换或取得许可 |
+| 媒体引擎 | `video/setup_runtime.py`、`downloaders/dmhy.py` 定位外置运行时。发行包只随附本项目的调用脚本 | 预装运行时或再分发二进制前重新核查所有内含组件 |
+| 远端站点 | 检索、收藏和媒体模块调用外部服务，测试使用合成输入 | 站点内容、商标和用户资料不在代码授权范围内 |
+
+本地审查覆盖 Git 文件清单、构建输入、依赖元数据、归档路径和常见敏感模式。没有执行上游全量代码相似性比对。当前记录不构成完整的权属证明。

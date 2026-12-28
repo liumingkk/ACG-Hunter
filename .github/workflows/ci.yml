@@ -25,6 +25,9 @@ jobs:
       - run: ruff format --check src tests scripts
       - run: uv sync --locked --extra mcp
       - run: uv run --no-sync python scripts/check.py
+      - run: python scripts/sbom.py --check
       - run: uv build
       - run: python scripts/build_workbuddy.py
+      - run: python scripts/package_source.py
       - run: python scripts/audit.py
+      - run: python scripts/smoke_wheel.py dist

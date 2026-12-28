@@ -1,3 +1,4 @@
+import os
 import sys
 import unittest
 from importlib.util import find_spec
@@ -14,7 +15,13 @@ class McpTest(unittest.IsolatedAsyncioTestCase):
             if private:
                 args.append("--personal")
             params = StdioServerParameters(
-                command=sys.executable, args=args, env={"ACGH_VAULT": "0", "PYTHONUTF8": "1"}
+                command=sys.executable,
+                args=args,
+                env={
+                    "ACGH_HOME": os.environ.get("ACGH_HOME", os.getcwd()),
+                    "ACGH_VAULT": "0",
+                    "PYTHONUTF8": "1",
+                },
             )
             async with stdio_client(params) as streams, ClientSession(*streams) as client:
                 await client.initialize()

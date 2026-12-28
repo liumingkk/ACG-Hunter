@@ -9,6 +9,7 @@ config.toml
 *.log
 *.part
 *.lock.tmp
+*.acgh-backup.json
 *.py[cod]
 __pycache__/
 .pytest_cache/

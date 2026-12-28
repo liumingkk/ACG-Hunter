@@ -1,6 +1,5 @@
 {
   "name": "acg-hunter",
-  "version": "2.0.0-rc.1",
   "description": "Search Pixiv illustrations, manga and novels and manage personal bookmarks and likes. Search and filter Bilibili, Douyin and YouTube ACG videos. Save authorized MP4 videos without FFmpeg. Search DMHY (share.dmhy.org) and save authorized BT releases locally. Find manga and light novels by title, author, language and volume. Save authorized CBZ, EPUB, TXT and PDF files with resume support. Bangumi account, tracking, directories, notifications, relationships, settings, discussions and wiki. Search Google for official sites first, then Bangumi and Moegirl, then Wikipedia and Baidu Baike, then Google for other sources. Covers ACGN works, characters, studios, publishers, creators, voice actors and conventions. Supports iKuuu, downloads and ACG news.",
   "author": {
     "name": "ACG Hunter contributors"

@@ -28,8 +28,12 @@ class Settings:
         return self.proxy if self.proxy in ("direct", "system") else "proxy"
 
 
+def config_path():
+    return Path(os.environ.get("ACGH_CONFIG") or data_dir() / "config.toml")
+
+
 def settings():
-    path = Path(os.environ.get("ACGH_CONFIG", data_dir() / "config.toml"))
+    path = config_path()
     raw = tomllib.loads(path.read_text("utf-8-sig")) if path.is_file() else {}
     if raw.keys() - {"proxy", "vault", "limit"}:
         raise ValueError("Unsupported config key. Do not put secrets in config.toml")
@@ -39,6 +43,12 @@ def settings():
         if os.environ["ACGH_VAULT"] not in ("0", "1"):
             raise ValueError("ACGH_VAULT must be 0 or 1")
         raw["vault"] = os.environ["ACGH_VAULT"] == "1"
+    return validate(raw)
+
+
+def validate(raw):
+    if not isinstance(raw, dict) or raw.keys() - {"proxy", "vault", "limit"}:
+        raise ValueError("Unsupported configuration")
     cfg = Settings(**raw)
     if (
         type(cfg.limit) is not int
@@ -51,6 +61,9 @@ def settings():
         p = urlsplit(cfg.proxy)
         if (
             p.scheme != "http"
+            or len(cfg.proxy) > 1024
+            or not cfg.proxy.isprintable()
+            or any(c.isspace() for c in cfg.proxy)
             or not p.hostname
             or p.username is not None
             or not p.port
