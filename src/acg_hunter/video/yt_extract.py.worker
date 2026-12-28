@@ -1,0 +1,78 @@
+"""Metadata only. No yt-dlp download, conversion, account, plugins or cache."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+if __name__ != "__main__":
+    raise ImportError("This isolated worker is not a library")
+runtime = Path(sys.argv[1])
+sys.path.insert(0, str(runtime))
+import yt_dlp
+from yt_dlp.version import __version__
+
+key = sys.argv[3]
+if key == "doctor":
+    print(json.dumps({"yt_dlp": __version__}))
+    sys.exit()
+if not re.fullmatch(r"[A-Za-z0-9_-]{11}", key):
+    sys.exit(2)
+
+
+class Log:
+    message = "无法访问 YouTube 或未找到公开格式"
+
+    def debug(self, m):
+        pass
+
+    def warning(self, m):
+        pass
+
+    def error(self, m):
+        for word, hint in [
+            ("sign in", "YouTube 要求登录或站内验证"),
+            ("private", "非公开视频"),
+            ("timed out", "连接 YouTube 超时"),
+            ("blocked", "网络或地区受限"),
+            ("unavailable", "YouTube 视频不可用"),
+            ("ssl", "TLS 连接失败"),
+            ("proxy", "代理连接失败"),
+        ]:
+            if word in m.lower():
+                self.message = hint
+                break
+
+
+log = Log()
+opts = dict(
+    skip_download=True,
+    noplaylist=True,
+    quiet=True,
+    logger=log,
+    cachedir=False,
+    retries=0,
+    extractor_retries=0,
+    socket_timeout=12,
+    check_formats=False,
+    js_runtimes={"node": {"path": sys.argv[2]}},
+    remote_components=set(),
+    ffmpeg_location=str(runtime / "disabled"),
+    ignore_no_formats_error=True,
+    allowed_extractors=["youtube"],
+    fixup="never",
+)
+try:
+    with yt_dlp.YoutubeDL(opts) as client:
+        data = client.extract_info(
+            "https://www.youtube.com/watch?v=" + key, download=False, process=False
+        )
+        keys = "title id channel uploader duration categories tags is_live live_status availability".split()
+        result = {k: data.get(k) for k in keys}
+        fields = "url protocol ext vcodec acodec width height filesize filesize_approx has_drm language_preference abr tbr format_id".split()
+        result["formats"] = [
+            {k: f.get(k) for k in fields} for f in data.get("formats", []) if not f.get("fragments")
+        ]
+        print(json.dumps(result))
+except Exception:
+    print(json.dumps({"error": log.message}))

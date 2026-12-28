@@ -1,0 +1,49 @@
+# ACG Hunter · 次元猎手
+
+[English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
+
+**2.0.0rc1** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
+
+## 五分钟上手
+
+需要 Python 3.11 或更高版本。Windows 可以双击 `install.cmd` 安装到项目独立的 `.venv`，然后从项目根目录运行以下命令。
+
+```powershell
+.\acgh.cmd doctor
+.\acgh.cmd aliases 雷姆
+.\acgh.cmd search 水瀬いのり --kind seiyu --stage primary --limit 3
+.\acgh.cmd pixiv search manga 葬送のフリーレン --no-ai --limit 3
+```
+
+在其他系统上或使用自己的虚拟环境时，可用 `python -m pip install .` 安装基础 CLI。要启用 MCP，请用 `python -m pip install ".[mcp]"`。基础检索只依赖 Python 标准库。开发者可使用 `uv sync --locked --extra mcp` 和 `uv run --no-sync acgh doctor`。
+
+### 选择入口
+
+| 目标 | 示例 |
+| --- | --- |
+| 按官网、Bangumi 和萌娘、维基和百度的顺序检索 | `acgh search 葬送のフリーレン --type anime --zh-term 葬送的芙莉莲` |
+| 确认同名角色所属作品 | `acgh character 雷姆 --subject-id 140001 --work Re:从零开始的异世界生活` |
+| 查看各来源原始候选及部分失败信息 | `acgh search-raw 水瀬いのり --kind seiyu` |
+| 查放送表或本人在看 | `acgh bangumi calendar` 或 `acgh bangumi watching` |
+| 查画师和小说 | `acgh pixiv search novel フリーレン --language ja` |
+| 搜书和动漫花园 | `acgh books search manga 葬送的芙莉莲 --files` 或 `acgh dmhy search 葬送 --kind anime` |
+| 筛选三站 ACG 视频 | `acgh video search 动漫绘画教程 --site all` |
+| 查看下载队列 | `acgh download list` |
+| 仅检查 iKuuu 本机进程和端口 | `acgh vpn-status --local` |
+| 运行公开查询 MCP | `acgh mcp serve` |
+
+`acgh --help` 列出各入口。`acgh search` 按来源返回统一的候选字段并按链接去重。候选不代表已核实结论。Google 路径可能使用已配置的 Serper 额度，`--stage primary` 仅查询 Bangumi 和萌娘百科。
+
+## 客户端与发布
+
+- [WorkBuddy](integrations/workbuddy/) 使用 `python scripts/build_workbuddy.py` 生成的 ZIP，其中包含独立运行所需的核心代码和旧命令入口。源码模板目录不可单独安装。仓库未包含个人头像或账户数据。
+- [Codex](integrations/codex/config.example.toml) 和 [Claude Desktop](integrations/claude/claude_desktop_config.example.json) 提供配置样例。如果客户端不能解析 `acgh`，将 command 改为虚拟环境内可执行文件的绝对路径。保留现有客户端设置。
+- [贡献与构建](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第三方组件](THIRD_PARTY_NOTICES.md)
+
+## 当前边界
+
+默认仅公开查询。个人功能使用本机授权。Windows 兼容既有 WorkBuddy 凭据和运行时，隔离方法见操作指南。账号修改、发布及下载应由本人明确授权。仅保存自己有权保存的资源。
+
+视频依赖和 BT 引擎的自动适配面向 Windows x64。视频使用 Mediabunny 复制音视频轨道，不依赖 FFmpeg。iKuuu 客户端控制和系统凭据管理器仅支持 Windows。跨平台测试已写入 CI，其他系统上的实际兼容性以运行结果为准。
+
+当前为本地候选发布版，未选定代码许可证。公开分发前需由权利人确定授权范围并核查第三方条款。

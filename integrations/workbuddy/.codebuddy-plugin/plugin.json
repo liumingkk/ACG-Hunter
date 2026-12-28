@@ -1,0 +1,69 @@
+{
+  "name": "acg-hunter",
+  "version": "2.0.0-rc.1",
+  "description": "Search Pixiv illustrations, manga and novels and manage personal bookmarks and likes. Search and filter Bilibili, Douyin and YouTube ACG videos. Save authorized MP4 videos without FFmpeg. Search DMHY (share.dmhy.org) and save authorized BT releases locally. Find manga and light novels by title, author, language and volume. Save authorized CBZ, EPUB, TXT and PDF files with resume support. Bangumi account, tracking, directories, notifications, relationships, settings, discussions and wiki. Search Google for official sites first, then Bangumi and Moegirl, then Wikipedia and Baidu Baike, then Google for other sources. Covers ACGN works, characters, studios, publishers, creators, voice actors and conventions. Supports iKuuu, downloads and ACG news.",
+  "author": {
+    "name": "ACG Hunter contributors"
+  },
+  "agents": [
+    "./agents/acg-hunter.md"
+  ],
+  "skills": [
+    "./skills/ikuuu-vpn-control",
+    "./skills/bangumi-api",
+    "./skills/moegirl",
+    "./skills/wikipedia-research",
+    "./skills/baidu-baike",
+    "./skills/book-download",
+    "./skills/video-download",
+    "./skills/pixiv"
+  ],
+  "expertType": "agent",
+  "agentName": "acg-hunter",
+  "displayName": {
+    "en": "ACG Hunter",
+    "zh": "次元猎手"
+  },
+  "profession": {
+    "en": "ACG Research & Download Specialist",
+    "zh": "二次元资源检索与下载专家"
+  },
+  "displayDescription": {
+    "zh": "检索Pixiv插画、漫画、小说并管理收藏。支持三站视频、动漫花园下载、Bangumi追番与多站考据。",
+    "en": "Search Pixiv illustrations, manga and novels and manage personal bookmarks and likes. Search and filter Bilibili, Douyin and YouTube ACG videos. Save authorized MP4 videos without FFmpeg. Search DMHY (share.dmhy.org) and save authorized BT releases locally. Find manga and light novels by title, author, language and volume. Save authorized CBZ, EPUB, TXT and PDF files with resume support. Bangumi account, tracking, directories, notifications, relationships, settings, discussions and wiki. Search Google for official sites first, then Bangumi and Moegirl, then Wikipedia and Baidu Baike, then Google for other sources. Covers ACGN works, characters, studios, publishers, creators, voice actors and conventions. Supports iKuuu, downloads and ACG news."
+  },
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "查《葬送的芙莉莲》动画官网，核实芙莉莲的日语声优和动画制作公司，附交叉核实来源。",
+    "en": "Find the official Frieren anime website and cross-check the Japanese voice of Frieren and the animation studio. Cite sources."
+  },
+  "plugin": "acg-hunter",
+  "tags": [
+    {
+      "en": "Bangumi API",
+      "zh": "番组计划接口"
+    },
+    {
+      "en": "Anime Search",
+      "zh": "动画检索"
+    },
+    {
+      "en": "Manga & Novel Downloads",
+      "zh": "漫画轻小说下载"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "查《葬送的芙莉莲》动画官网，核实芙莉莲的日语声优和动画制作公司，附交叉核实来源。",
+      "en": "Find the official Frieren anime website and cross-check the Japanese voice of Frieren and the animation studio. Cite sources."
+    },
+    {
+      "zh": "在 Pixiv 分别找 3 件芙莉莲相关的插画、漫画和小说，排除平台标为 AI 生成的作品，列出作者和链接。",
+      "en": "Find three Pixiv works each for Frieren illustrations, manga and novels. Exclude AI-labeled works. Include creators and links."
+    },
+    {
+      "zh": "在 B 站、抖音和 YouTube 各找一条动漫绘画教程，过滤非 ACG 内容，列出链接和实际可用画质，先不下载。",
+      "en": "Preview one anime drawing tutorial each from Bilibili, Douyin and YouTube. Show links and available quality without downloading."
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+"""Isolated Windows BT worker. Accept a validated v1 info hash, never a URL."""
+
+import ipaddress
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+if __name__ != "__main__":
+    raise ImportError("This isolated worker is not a library")
+sys.path.insert(0, sys.argv[1])
+import libtorrent as lt
+
+EXT = set(
+    "cbz pdf txt epub zip jpg jpeg png webp 7z rar mobi azw3 cbr avif gif nfo xml mkv mp4 webm ts ass srt vtt".split()
+)
+F = lt.torrent_flags
+
+
+def session():
+    ses = lt.session(
+        dict(
+            enable_upnp=False,
+            enable_natpmp=False,
+            enable_lsd=False,
+            enable_dht=False,
+            listen_interfaces="0.0.0.0:0",
+            max_web_seed_connections=0,
+            connections_limit=48,
+            apply_ip_filter_to_trackers=True,
+            apply_filter_to_dht=True,
+        )
+    )
+    rules = lt.ip_filter()
+    for mask in (
+        "0/8",
+        "10/8",
+        "100.64/10",
+        "127/8",
+        "169.254/16",
+        "172.16/12",
+        "192.0.0/24",
+        "192.0.2/24",
+        "192.168/16",
+        "198.18/15",
+        "198.51.100/24",
+        "203.0.113/24",
+        "224/3",
+        "::/0",
+    ):
+        addr, bits = mask.split("/")
+        if ":" not in addr:
+            addr += ".0" * (3 - addr.count("."))
+        net = ipaddress.ip_network(addr + "/" + bits)
+        rules.add_rule(str(net.network_address), str(net.broadcast_address), 1)
+    ses.set_ip_filter(rules)
+    ses.apply_settings({"enable_dht": True})
+    return ses
+
+
+def check_files(ti, key, limit):
+    fs = ti.files()
+    if (
+        str(ti.info_hashes().v1) != key
+        or not 0 < fs.num_files() <= 5000
+        or not 0 < fs.total_size() <= limit
+    ):
+        raise ValueError("资源标识不符、文件超过 5000 个或容量超限")
+    if ti.priv():
+        raise ValueError("不支持私有种子")
+    files = {}
+    seen = set()
+    for i in range(fs.num_files()):
+        flags = fs.file_flags(i)
+        if flags & (fs.flag_symlink | fs.flag_executable):
+            raise ValueError("拒绝链接或可执行文件")
+        if flags & fs.flag_pad_file:
+            continue
+        raw = fs.file_path(i)
+        parts = re.split(r"[\\/]", raw)
+        if any(
+            not n
+            or n.endswith((" ", "."))
+            or re.search(r'[<>:"|?*\x00-\x1f\u202a-\u202e\u2066-\u2069]', n)
+            or re.fullmatch(r"(?i)(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\..*)?", n)
+            for n in parts
+        ):
+            raise ValueError("不安全的文件路径")
+        path = Path(*parts)
+        if path.suffix.lower()[1:] not in EXT or str(path).casefold() in seen:
+            raise ValueError("出现不支持的格式或重名文件，停止整包下载")
+        seen.add(str(path).casefold())
+        files[str(path)] = fs.file_size(i)
+    if not files:
+        raise ValueError("无可保存文件")
+    return files
+
+
+def inspect_folder(root, files, complete=False):
+    def check(p):
+        if p.lstat().st_file_attributes & 0x400:
+            raise ValueError("拒绝重解析点")
+
+    check(root)
+    if not root.is_dir():
+        raise ValueError("暂存目录不可用")
+    found = set()
+
+    def walk(folder):
+        for p in folder.iterdir():
+            check(p)
+            if p.is_dir():
+                walk(p)
+                continue
+            name = str(p.relative_to(root))
+            st = p.stat()
+            if name not in files or not p.is_file() or st.st_nlink != 1 or st.st_size > files[name]:
+                raise ValueError("暂存目录含其他文件、链接或异常文件")
+            if st.st_size == files[name]:
+                found.add(name)
+
+    walk(root)
+    if complete and set(files) != found:
+        raise ValueError("文件校验未通过，保留暂存目录")
+
+
+def exchange(key, folder, deadline, ti=None):
+    params = lt.parse_magnet_uri("magnet:?xt=urn:btih:" + key)
+    params.save_path = str(folder)
+    params.flags |= F.apply_ip_filter | F.override_trackers | F.override_web_seeds | F.disable_lsd
+    params.flags &= ~(F.paused | F.auto_managed)
+    if ti is None:
+        params.flags |= F.upload_mode | F.default_dont_download
+    else:
+        params.ti = ti
+    ses = session()
+    h = ses.add_torrent(params)
+    try:
+        while time.monotonic() < deadline:
+            state = h.status()
+            if state.errc.value():
+                raise ValueError("BT 引擎错误 " + state.errc.message())
+            if ti is None and state.has_metadata:
+                return h.torrent_file()
+            if ti is not None and state.is_seeding:
+                return True
+            time.sleep(0.25)
+        return None
+    finally:
+        h.pause()
+        ses.remove_torrent(h)
+        del h, ses
+
+
+def run(job):
+    if job["action"] == "engine":
+        return dict(status="ready", version=lt.version, transport="IPv4 DHT", network_started=False)
+    if job.get("authorized") is not True or job.get("p2p") is not True:
+        raise ValueError("未核实 P2P 和资源授权")
+    key = job["hash"]
+    dest = Path(job["dest"])
+    if (
+        job["action"] not in ("metadata", "download")
+        or not re.fullmatch("[0-9a-f]{40}", key)
+        or not dest.is_absolute()
+        or not dest.is_dir()
+        or not 1 <= job["max_gib"] <= 64
+        or not 30 <= job["timeout"] <= 86400
+    ):
+        raise ValueError("BT 任务参数无效")
+    deadline = time.monotonic() + job["timeout"]
+    final = dest / ("DMHY-" + key[:16])
+    stage = dest / (".dmhy-" + key + ".part")
+    if os.path.lexists(final):
+        raise ValueError("同名目录已存在，不覆盖")
+    with tempfile.TemporaryDirectory(prefix=".dmhy-check-", dir=dest) as temp:
+        ti = exchange(key, temp, deadline)
+        if ti is None:
+            return dict(status="paused", reason="未取得元数据，请检查 DHT 连接或做种情况")
+        files = check_files(ti, key, job["max_gib"] * 1024**3)
+    total = sum(files.values())
+    summary = dict(bytes=total, count=len(files), files=list(files)[:60], truncated=len(files) > 60)
+    if job["action"] == "metadata":
+        return dict(summary, status="metadata", note="未下载正文，保存命令会取得整个资源包")
+    import msvcrt
+
+    lock = dest / (".dmhy-" + key + ".lock")
+    with open(lock, "xb", opener=lambda p, f: os.open(p, f | os.O_TEMPORARY)) as guard:
+        msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
+        stage.mkdir(exist_ok=True)
+        inspect_folder(stage, files)
+        if shutil.disk_usage(dest).free < total:
+            raise ValueError("可用空间不足，请预留整个资源包的容量")
+        if not exchange(key, stage, deadline, ti):
+            return dict(
+                summary, status="paused", path=str(stage), reason="超时，原命令重跑可校验后续传"
+            )
+        inspect_folder(stage, files, complete=True)
+        stage.rename(final)
+    return dict(summary, status="saved", path=str(final), verified="BT piece hashes and file sizes")
+
+
+if __name__ == "__main__":
+    try:
+        result = run(json.load(sys.stdin))
+    except Exception as exc:
+        result = dict(status="error", reason=str(exc)[:260])
+    print(json.dumps(result, ensure_ascii=False))

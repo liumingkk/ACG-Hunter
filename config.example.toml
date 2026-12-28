@@ -1,0 +1,4 @@
+# Save as config.toml in your personal ACGH_HOME. Do not add secrets.
+proxy = "system" # system, direct, or http://host:port
+vault = true # reuse existing Windows Credential Manager targets
+limit = 5 # results per source for unified search, range 1..10
