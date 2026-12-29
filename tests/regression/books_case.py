@@ -57,20 +57,42 @@ def must_fail(action):
 
 
 with tempfile.TemporaryDirectory() as folder:
-    d = Path(folder)
+    d = Path(folder).resolve(strict=True)
     with patch.object(tx, "open_url", stream):
+        # Exercise the same destination handling as the books file command.
+        args = SimpleNamespace(
+            dest=folder, name="test.pdf", url=url, workers=1, sha256=sha, save=True, authorized=True
+        )
         mode = "interrupt"
-        must_fail(lambda: tx.direct(url, d / "test.pdf", 1, sha, True))
+        try:
+            books.file(args)
+        except HTTPError as exc:
+            assert exc.code == 403
+        else:
+            raise AssertionError("Expected the second range request to fail with HTTP 403")
+        assert reads[:2] == [0, tx.CHUNK]
+        (first_part,) = d.glob(".acg-*/0.part")
+        assert first_part.stat().st_size == tx.CHUNK
+        assert first_part.with_suffix(".sha").read_text("ascii") == tx.digest(first_part)
         assert not (d / "test.pdf").exists()
         mode = "multi"
         reads.clear()
-        result = tx.direct(url, d / "test.pdf", 3, sha, True)
-        assert result["sha256"] == sha and result["segmented"] and 0 not in reads
+        args.workers = 3
+        result = books.file(args)
+        assert tx.CHUNK in reads and 0 not in reads
+        assert result["sha256"] == sha and result["segmented"]
+        assert tx.digest(d / "test.pdf") == sha
         must_fail(lambda: tx.paths(folder, "test.pdf"))
         for mode in ("bad", "single"):
-            out = tx.direct(url, d / (mode + ".pdf"), 2, sha, True)
+            out = tx.direct(url, tx.paths(folder, mode + ".pdf"), 2, sha, True)
             assert out["sha256"] == sha and not out["segmented"]
-        must_fail(lambda: tx.direct(url, d / "checksum.pdf", 1, "a" * 64, True))
+        wrong_hash_target = tx.paths(folder, "checksum.pdf")
+        try:
+            tx.direct(url, wrong_hash_target, 1, "a" * 64, True)
+        except ValueError as exc:
+            assert "SHA-256" in str(exc)
+        else:
+            raise AssertionError("Expected the checksum mismatch to prevent publication")
         assert not (d / "checksum.pdf").exists()
     for ext in (".txt", ".epub", ".pdf"):
         p = d / ("invalid" + ext)
