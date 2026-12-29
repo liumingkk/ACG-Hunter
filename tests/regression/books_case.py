@@ -56,6 +56,46 @@ def must_fail(action):
     raise AssertionError("expected failure")
 
 
+# Diagnostic branch only. Replay RC2's raw path separately from the command test.
+with tempfile.TemporaryDirectory() as raw_folder, patch.object(tx, "open_url", stream):
+    raw = Path(raw_folder)
+    resolved = raw.resolve(strict=True)
+    print(
+        "PATH_PROBE",
+        f"same_directory={raw.samefile(resolved)}",
+        f"changed={raw != resolved}",
+        f"short_name={bool(re.search(r'~[0-9]', str(raw)))}",
+        f"var_to_private={raw.is_relative_to('/var') and resolved.is_relative_to('/private/var')}",
+        flush=True,
+    )
+    for mode, workers in [("interrupt", 1), ("multi", 3)]:
+        reads.clear()
+        try:
+            tx.direct(url, raw / "test.pdf", workers, sha, True)
+        except ValueError as exc:
+            (stage,) = raw.glob(".acg-*")
+            print(
+                "RAW_PROBE",
+                mode,
+                type(exc).__name__,
+                f"stage_symlink={stage.is_symlink()}",
+                f"stage_changed={stage.resolve() != stage}",
+                f"empty={not any(stage.iterdir())}",
+                f"ranges={len(reads)}",
+                flush=True,
+            )
+            assert str(exc) == "临时目录含异常链接或文件"
+            assert not stage.is_symlink() and stage.resolve() != stage
+            assert not any(stage.iterdir()) and not reads
+        except HTTPError as exc:
+            print("RAW_PROBE", mode, f"HTTP={exc.code}", f"ranges={len(reads)}", flush=True)
+            assert mode == "interrupt" and exc.code == 403 and raw == resolved
+        else:
+            print("RAW_PROBE", mode, "saved", f"ranges={len(reads)}", flush=True)
+            assert mode == "multi" and raw == resolved and tx.digest(raw / "test.pdf") == sha
+    reads.clear()
+
+
 with tempfile.TemporaryDirectory() as folder:
     d = Path(folder).resolve(strict=True)
     with patch.object(tx, "open_url", stream):
@@ -82,6 +122,10 @@ with tempfile.TemporaryDirectory() as folder:
         assert tx.CHUNK in reads and 0 not in reads
         assert result["sha256"] == sha and result["segmented"]
         assert tx.digest(d / "test.pdf") == sha
+        print(
+            "COMMAND_PROBE HTTP=403 checkpoint_verified=True first_chunk_reused=True sha256_verified=True",
+            flush=True,
+        )
         must_fail(lambda: tx.paths(folder, "test.pdf"))
         for mode in ("bad", "single"):
             out = tx.direct(url, tx.paths(folder, mode + ".pdf"), 2, sha, True)
