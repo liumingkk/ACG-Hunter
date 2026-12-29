@@ -36,7 +36,7 @@ acgh download resume 1 --authorized
 acgh download cancel 1
 ```
 
-替换示例中的 1 为实际任务 ID。运行是前台操作，另一个终端可以申请暂停或取消。网络阻塞期间需等下一次读写检查。暂停后等待进程退出再恢复。分段下载依赖 Range 和稳定版本标记，条件不足时重新单连接下载。取消保留暂存分段，不删除用户文件。支持 PDF、EPUB、CBZ、ZIP 和 TXT，单文件上限 2 GiB。
+替换示例中的 1 为实际任务 ID。运行是前台操作，另一个终端可以申请暂停或取消。网络阻塞期间需等下一次读写检查。暂停后等待进程退出再恢复。分段下载依赖 Range 和稳定版本标记，条件不足时重新单连接下载。取消保留暂存分段，不删除用户文件。取消后该任务不能恢复。暂停或失败后，使用 `acgh download resume 1 --authorized` 恢复，把 1 换成实际任务 ID。已完成的分段通过校验后复用，损坏的分段会重新下载。文件校验期间仍可暂停或取消，交付完成后任务关闭。支持 PDF、EPUB、CBZ、ZIP 和 TXT，单文件上限 2 GiB。
 
 视频在具备 pip 的 Windows x64 Python 中用 `acgh video-install` 安装隔离依赖。`acgh video preview $url --check` 不保存文件。保存前确认用户授权和目录。BT 依赖恢复方法见[动漫花园指南](../../integrations/workbuddy/skills/book-download/references/dmhy.md)，自定义数据目录时同步更改安装位置。BT 会向节点暴露出口地址并可能上传分片。
 

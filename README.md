@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
 
-**2.0.0rc2** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
+**RC2.1（2.0.0rc2.post1）** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
 
 ## 五分钟上手
 

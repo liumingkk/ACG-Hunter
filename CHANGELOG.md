@@ -1,3 +1,10 @@
+# RC2.1 (2.0.0rc2.post1)
+
+- Serialized SQLite state reads across range workers. Pause and cancel now take effect through final file validation. A failed publication rolls back the pending saved state.
+- Exercised the book command on temporary paths with aliases. Verified the original interruption, retained checkpoint and resumed file hash.
+- Added coverage for active pause, resume, cancellation, corrupt checkpoints, file conflicts and simultaneous worker checks.
+- Updated checkout and setup-python to v7. The macOS jobs use Intel runners after ARM64 capacity issues.
+
 # 2.0.0rc2
 
 - Selected Apache-2.0 for authorized original work. Added notices, an SPDX 2.3 inventory and an explicit list of provenance questions.

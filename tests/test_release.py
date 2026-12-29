@@ -154,4 +154,5 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(version_at(ROOT), __version__)
         self.assertNotIn("rc", semver("2.0.0"))
         self.assertEqual(semver("1.0.0rc3"), "1.0.0-rc.3")
+        self.assertEqual(semver("2.0.0rc2.post1"), "2.0.0-rc.2.1")
         subprocess.run([sys.executable, "-B", ROOT / "scripts/sbom.py", "--check"], check=True)

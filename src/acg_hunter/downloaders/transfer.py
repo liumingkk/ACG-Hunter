@@ -10,7 +10,7 @@ import stat
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
@@ -199,7 +199,7 @@ def validate(path, ext):
                 raise ValueError("压缩包 CRC 不匹配")
 
 
-def publish(folder, target, expected=None):
+def publish(folder, target, expected=None, *, finalize=None):
     path = folder / "ready"
     validate(path, target.suffix.lower())
     result = {
@@ -210,11 +210,12 @@ def publish(folder, target, expected=None):
     }
     if expected and result["sha256"] != expected.lower():
         raise ValueError("SHA-256 不匹配，未交付")
-    if os.name == "nt":
-        os.rename(path, target)
-    else:
-        os.link(path, target)
-        path.unlink()
+    with finalize(result) if finalize else nullcontext():
+        if os.name == "nt":
+            os.rename(path, target)
+        else:
+            os.link(path, target)
+            path.unlink()
     return result
 
 
@@ -291,7 +292,7 @@ def probe(url):
         return size, tag, bool(ok and tag and size > CHUNK), r.headers.get_content_type()
 
 
-def direct(url, target, workers, expected, save, check=None):
+def direct(url, target, workers, expected, save, check=None, *, finalize=None):
     size, tag, multi, mime = retry(lambda: probe(url))
     result = dict(bytes=size or None, mime=mime, segmented=multi, host=urlsplit(url).hostname)
     if not save:
@@ -350,4 +351,6 @@ def direct(url, target, workers, expected, save, check=None):
             retry(single)
         if check:
             check()
-        return dict(publish(folder, target, expected), segmented=multi, host=result["host"])
+        return dict(
+            publish(folder, target, expected, finalize=finalize), segmented=multi, host=result["host"]
+        )

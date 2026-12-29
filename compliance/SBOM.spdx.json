@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "acg-hunter-2.0.0rc2",
-  "documentNamespace": "https://spdx.org/spdxdocs/acg-hunter-e2a1dfb0-e3a7-5def-a2e2-787f4c7bf533",
+  "name": "acg-hunter-2.0.0rc2.post1",
+  "documentNamespace": "https://spdx.org/spdxdocs/acg-hunter-d5aa392f-4ef4-521e-8b43-44287efb28cb",
   "creationInfo": {
-    "created": "2026-12-28T16:06:00Z",
+    "created": "2026-12-29T16:57:57Z",
     "creators": [
       "Tool: acg-hunter-sbom-1"
     ]
@@ -17,7 +17,7 @@
       "licenseConcluded": "NOASSERTION",
       "SPDXID": "SPDXRef-acg-hunter",
       "name": "acg-hunter",
-      "versionInfo": "2.0.0rc2",
+      "versionInfo": "2.0.0rc2.post1",
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "Apache-2.0"
     },

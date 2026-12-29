@@ -4,6 +4,7 @@ import argparse
 import os
 import re
 import sqlite3
+import threading
 from contextlib import closing, contextmanager
 from urllib.parse import urlsplit
 
@@ -106,22 +107,36 @@ def dispatch(args):
             ).rowcount:
                 raise ValueError("Task changed")
 
+            # Workers share this connection. Serialize the whole cursor operation.
+            state_lock = threading.Lock()
+
             def check():
-                if (
-                    db.execute("SELECT state FROM jobs WHERE id=?", (opt.id,)).fetchone()[0]
-                    != "running"
-                ):
+                with state_lock:
+                    current = db.execute("SELECT state FROM jobs WHERE id=?", (opt.id,)).fetchone()
+                if current is None or current["state"] != "running":
                     raise Pause()
 
+            @contextmanager
+            def finalize(result):
+                # Workers have joined. Keep pause/cancel ordered with publication
+                # and roll back the state change if the filesystem operation fails.
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    updated = db.execute(
+                        "UPDATE jobs SET state='saved',bytes=?,sha256=? WHERE id=? AND state='running'",
+                        (result["bytes"], result["sha256"], opt.id),
+                    )
+                    if not updated.rowcount:
+                        raise Pause()
+                    yield
+
             try:
-                result = transfer.direct(row["url"], target, 3, row["expected"], True, check=check)
+                result = transfer.direct(
+                    row["url"], target, 3, row["expected"], True, check=check, finalize=finalize
+                )
             except Pause:
                 return dict(status="stopped", id=opt.id)
             except BaseException:
                 db.execute("UPDATE jobs SET state='failed' WHERE id=? AND state='running'", (opt.id,))
                 raise
-            db.execute(
-                "UPDATE jobs SET state='saved',bytes=?,sha256=? WHERE id=?",
-                (result["bytes"], result["sha256"], opt.id),
-            )
             return dict(result, id=opt.id)
