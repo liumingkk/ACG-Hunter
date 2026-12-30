@@ -30,6 +30,7 @@ def discover(a):
     out = []
     counts = Counter()
     providers = {}
+    retry_after_seconds = None
     seen = set()
     paths = {
         "bilibili": "www.bilibili.com/video/",
@@ -39,6 +40,11 @@ def discover(a):
     for site in sites:
         result = google("site:" + paths[site] + " " + query, a.lang, 10, allow_news=False)
         providers[site] = result["status"]
+        if "retry_after_seconds" in result:
+            retry_after_seconds = result["retry_after_seconds"]
+            for remaining in sites:
+                providers.setdefault(remaining, "skipped")
+            break
         for row in result.get("items", []):
             try:
                 s, key, part = p.identify(row["url"], False)
@@ -59,8 +65,13 @@ def discover(a):
     out = [queue[i] for i in range(10) for queue in queues if i < len(queue)]
     out.sort(key=lambda x: x["filter"]["label"] != "acg")
     return dict(
-        status="candidates" if out else "empty" if "ok" in providers.values() else "error",
+        status="candidates"
+        if out
+        else "empty"
+        if retry_after_seconds is None and "ok" in providers.values()
+        else "error",
         providers=providers,
+        retry_after_seconds=retry_after_seconds,
         counts=dict(counts),
         items=out[: a.limit],
         note="站点限定搜索仅按标题初筛，保存前按平台实际信息复核。",

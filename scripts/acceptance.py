@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from acg_hunter import __version__  # noqa: E402
 from acg_hunter.core import config, credentials  # noqa: E402
+from acg_hunter.core.rate_limit import Limited  # noqa: E402
 
 JP = "葬送のフリーレン"
 ZH = "葬送的芙莉莲"
@@ -157,6 +158,8 @@ def query(name):
         else:
             data = google_search.google(term, "ja", 10, allow_news=False)
             status = data["status"]
+            if status in ("rate_limited", "temporarily_unavailable"):
+                return {k: data[k] for k in ("status", "http", "retry_after_seconds", "cooldown")}
             if status == "http_error":
                 return {"status": "http_error", "http": data["code"]}
             if status in (
@@ -190,6 +193,8 @@ def probe(name):
     try:
         config.configure_network(cfg)
         return query(name)
+    except Limited as exc:
+        return exc.details
     except HTTPError as exc:
         return {"status": "http_error", "http": exc.code}
     except TimeoutError:
@@ -238,15 +243,19 @@ def run_one(name, timeout):
             "javascript_required",
             "unavailable",
             "http_error",
+            "rate_limited",
+            "temporarily_unavailable",
             "timeout",
             "network_error",
             "internal_error",
             "config_error",
         ):
             return {"status": "worker_error"}
-        # Only fixed status codes and numeric diagnostics can enter reports.
+        # Never include URLs, headers, payloads or exception messages.
         safe = {"status": result["status"]}
-        for field in ("count", "http", "ai_count"):
+        if type(result.get("cooldown")) is bool:
+            safe["cooldown"] = result["cooldown"]
+        for field in ("count", "http", "ai_count", "retry_after_seconds"):
             if type(result.get(field)) is int:
                 safe[field] = result[field]
         return safe

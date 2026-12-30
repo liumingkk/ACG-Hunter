@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urljoin, urlsplit
 from uuid import UUID
 
+from acg_hunter.core.rate_limit import guard, http_error
 from acg_hunter.downloaders import dmhy
 from acg_hunter.downloaders.transfer import ERRORS, EXT, read
 from acg_hunter.providers.bangumi import bangumi
@@ -22,7 +23,7 @@ LANG = {"zh": "zh", "zh-hans": "zh", "zh-hant": "zh-hk", "ja": "ja", "en": "en",
 
 def error(exc):
     if isinstance(exc, HTTPError):
-        return dict(status="error", http=exc.code, retry_after=exc.headers.get("Retry-After"))
+        return http_error(exc)
     return dict(
         status="error", reason=str(exc)[:180] if type(exc) is ValueError else type(exc).__name__
     )
@@ -41,7 +42,8 @@ def norm(s):
 
 
 def narou(**query):
-    data = json.loads(read(NAROU + urlencode(dict(out="json", **query))))
+    with guard(NAROU):
+        data = json.loads(read(NAROU + urlencode(dict(out="json", **query))))
     if not isinstance(data, list) or not data or "allcount" not in data[0]:
         raise ValueError("未取得小说目录")
     return [
@@ -60,7 +62,8 @@ def narou(**query):
 
 
 def dex(path, **query):
-    data = json.loads(read(DEX + path + ("?" + urlencode(query, doseq=True) if query else "")))
+    with guard(DEX):
+        data = json.loads(read(DEX + path + ("?" + urlencode(query, doseq=True) if query else "")))
     if data.get("result") != "ok":
         raise ValueError("未取得 MangaDex 数据")
     return data
@@ -169,7 +172,7 @@ def search(args):
         )
     )
     del rows[args.limit :]
-    if not args.no_google and args.files:
+    if not args.no_google and args.files and "retry_after_seconds" not in result["official_candidates"]:
         q = " ".join(
             x
             for x in (
@@ -215,7 +218,8 @@ def search(args):
     if not any(isinstance(v, dict) and v.get("items") for v in result.values()):
         result["status"] = (
             "error"
-            if all(v.get("status") == "error" for v in result.values() if isinstance(v, dict))
+            if any("retry_after_seconds" in v for v in result.values() if isinstance(v, dict))
+            or all(v.get("status") == "error" for v in result.values() if isinstance(v, dict))
             else "empty"
         )
     result["next"] = "核对作者、版本与卷话。搜索结果仅供筛选，不能据此判断下载权限。"

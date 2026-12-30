@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from collections import Counter
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from http.client import HTTPException
 from urllib.error import HTTPError
@@ -13,6 +14,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from acg_hunter import USER_AGENT
+from acg_hunter.core.rate_limit import guard, http_error
 from acg_hunter.normalization.characters import EXTRA, labels, norm
 
 API = "https://api.bgm.tv"
@@ -43,7 +45,7 @@ def api(path, params=None, payload=None, token=None):
     if token:
         headers["Authorization"] = "Bearer " + token
     req = Request(url, data=body, headers=headers)
-    with build_opener(NoRedirect).open(req, timeout=16) as r:
+    with nullcontext() if token else guard(API), build_opener(NoRedirect).open(req, timeout=16) as r:
         if r.headers.get_content_type() != "application/json":
             raise ValueError("返回内容不是 Bangumi JSON，无法确认检索结果")
         raw = r.read()
@@ -410,7 +412,7 @@ def entry():
         main()
     except HTTPError as exc:
         print(
-            json.dumps({"error": f"HTTP {exc.code}", "retry_after": exc.headers.get("Retry-After")}),
+            json.dumps(dict(http_error(exc), error=f"HTTP {exc.code}")),
             file=sys.stderr,
         )
         sys.exit(1)

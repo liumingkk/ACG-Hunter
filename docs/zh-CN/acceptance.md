@@ -62,9 +62,12 @@ python -B scripts/acceptance.py --live --only serper
 | `passed` | 命中预期样例或身份核验成功 |
 | `empty`、`mismatch` | 结果为空，或未匹配目标 |
 | `invalid_response` | 结构、域名或身份校验未通过 |
+| `rate_limited`、`temporarily_unavailable` | 429 或带有效等待时间的 503。按 `retry_after_seconds` 等待，`cooldown=true` 表示本机已跳过请求 |
 | `http_error`、`network_error`、`timeout` | HTTP 错误、网络异常或超时 |
 | `verification_required`、`javascript_required`、`no_readable_results`、`unavailable` | Google 返回验证页面、依赖 JavaScript、无可读结果或通道不可用 |
 | `missing_credential`、`config_error` | 缺少所选服务凭据或配置无效 |
 | `worker_error`、`internal_error` | 子进程异常或未分类的内部错误 |
+
+验收与普通查询共享[站点等待时间](guide.md#检索限流)。等待期间仍记为未通过。Serper 成功只说明该通道命中官网，Google 网页直连仍单独验收。
 
 退出码 0 表示预览成功或所选检查全部通过，1 表示存在未通过项，2 表示参数或报告路径错误。自动化读取报告时，同时检查 `mode == "live"` 与 `summary.failed == 0`。日常 CI 执行 `scripts/check.py` 中的离线测试，真实联网验收单独启动。

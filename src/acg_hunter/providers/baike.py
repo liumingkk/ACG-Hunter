@@ -12,6 +12,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from acg_hunter import USER_AGENT
+from acg_hunter.core.rate_limit import guard, http_error
 
 API = "https://baike.baidu.com/api/openapi/BaikeLemmaCardApi"
 
@@ -69,7 +70,7 @@ def search(term, find=""):
         API + "?" + params,
         headers={"User-Agent": USER_AGENT},
     )
-    with build_opener(NoRedirect).open(req, timeout=12) as r:
+    with guard(API), build_opener(NoRedirect).open(req, timeout=12) as r:
         raw = r.read(2000001)
         if len(raw) > 2000000:
             raise ValueError("响应异常大")
@@ -123,11 +124,11 @@ def entry():
         data.setdefault("status", "candidates" if data["items"] else "empty")
         data.update(checked_at=datetime.now(timezone.utc).isoformat())
     except HTTPError as e:
-        data = {"status": "error", "http": e.code, "retry_after": e.headers.get("Retry-After")}
+        data = http_error(e)
     except (ValueError, OSError, HTTPException, AttributeError, TypeError) as e:
         data = {"status": "error", "reason": str(e)}
     print(json.dumps(data, ensure_ascii=False, indent=2))
-    sys.exit(int(data["status"] == "error"))
+    sys.exit(int(data["status"] == "error" or "http" in data))
 
 
 if __name__ == "__main__":

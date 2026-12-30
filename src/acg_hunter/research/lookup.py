@@ -9,6 +9,7 @@ from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
+from acg_hunter.core.rate_limit import http_error
 from acg_hunter.providers import baike, moegirl, wiki
 from acg_hunter.providers.bangumi import bangumi
 from acg_hunter.research.google_search import google
@@ -19,7 +20,7 @@ def source(call, key):
         result = call()
         return {"status": "candidates" if result[key] else "empty", **result}
     except HTTPError as e:
-        return {"status": "error", "http": e.code, "retry_after": e.headers.get("Retry-After")}
+        return http_error(e)
     except (OSError, HTTPException, ValueError, TypeError, AttributeError, KeyError) as e:
         return {"status": "error", "reason": str(e)[:200]}
 
@@ -114,7 +115,8 @@ def lookup(args):
     hits = any(row.get("items") or row.get("results") for row in sources)
     errors = any(row["status"] not in ("ok", "candidates", "empty", "unconfirmed") for row in sources)
     missing_work = is_role and not (args.context.strip() or args.zh_work)
-    if stage == "other" or (auto and not hits and not missing_work):
+    official_blocked = "retry_after_seconds" in result.get("official", {})
+    if stage == "other" or (auto and not hits and not missing_work and not official_blocked):
         query = " ".join(
             dict.fromkeys(
                 s.strip() for s in (args.keyword, args.wiki_term, zh, args.context) if s and s.strip()

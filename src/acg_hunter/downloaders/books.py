@@ -417,7 +417,17 @@ def entry():
         result = s.error(exc)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     sys.exit(
-        1 if result.get("status") in ("error", "paused", "partial", "external_or_unavailable") else 0
+        1
+        if result.get("status")
+        in (
+            "error",
+            "paused",
+            "partial",
+            "external_or_unavailable",
+            "rate_limited",
+            "temporarily_unavailable",
+        )
+        else 0
     )
 
 

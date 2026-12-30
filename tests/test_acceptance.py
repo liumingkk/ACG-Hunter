@@ -198,6 +198,24 @@ class Acceptance(unittest.TestCase):
             self.assertEqual(runner.probe("bangumi-account"), {"status": "passed"})
             api.assert_called_once_with("/v0/me", token=private)
 
+    def test_cooldown_report(self):
+        with patch.object(
+            runner.subprocess,
+            "run",
+            return_value=subprocess.CompletedProcess(
+                [],
+                0,
+                stdout=b'{"status":"rate_limited","http":429,"retry_after_seconds":40,"cooldown":true,"token":"private"}',
+            ),
+        ):
+            code, report = self.cli("--live", "--only", "serper")
+        self.assertEqual(code, 1)
+        check = report["checks"][0]
+        self.assertEqual(check["status"], "rate_limited")
+        self.assertEqual(check["retry_after_seconds"], 40)
+        self.assertTrue(check["cooldown"])
+        self.assertNotIn("private", str(report))
+
     def test_timeout_continues_and_report_is_exclusive(self):
         path = self.root / "run.json"
         with patch.object(

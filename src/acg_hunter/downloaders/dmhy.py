@@ -13,6 +13,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from acg_hunter import USER_AGENT
 from acg_hunter.core.config import data_dir
+from acg_hunter.core.rate_limit import guard
 
 BASE = "https://share.dmhy.org"
 KINDS = {"manga": 3, "novel": 0, "anime": 2, "season": 31, "all": 0}
@@ -49,7 +50,7 @@ def fetch(url):
             "Accept-Encoding": "identity",
         },
     )
-    with build_opener(SiteRedirect).open(request, timeout=16) as r:
+    with guard(BASE), build_opener(SiteRedirect).open(request, timeout=16) as r:
         if r.status != 200 or r.headers.get_content_type() != "text/html":
             raise ValueError("动漫花园未返回正常页面")
         raw = r.read(4000001)

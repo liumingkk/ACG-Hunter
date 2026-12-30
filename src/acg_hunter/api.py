@@ -120,6 +120,9 @@ def search(
         query=keyword,
         kind=kind,
         sources=sources,
+        retry_after_seconds={
+            k: data[k]["retry_after_seconds"] for k in sources if "retry_after_seconds" in data[k]
+        },
         items=items,
         identity=data.get("identity"),
         next=data["next"],

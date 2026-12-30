@@ -14,6 +14,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from acg_hunter import USER_AGENT
+from acg_hunter.core.rate_limit import guard, http_error
 
 LANGS = ("zh", "ja", "en", "fr")
 HINTS = {
@@ -86,7 +87,7 @@ def site(lang):
 def request(lang, **params):
     query = urlencode(dict(format="json", formatversion=2, **params))
     req = Request(site(lang) + "/w/api.php?" + query, headers={"User-Agent": USER_AGENT})
-    with urlopen(req, timeout=18) as response:
+    with guard(site(lang)), urlopen(req, timeout=18) as response:
         data = json.load(response)
     if "error" in data:
         error = data["error"]
@@ -396,7 +397,7 @@ def entry():
         main()
     except HTTPError as exc:
         print(
-            json.dumps({"error": f"HTTP {exc.code}", "retry_after": exc.headers.get("Retry-After")}),
+            json.dumps(dict(http_error(exc), error=f"HTTP {exc.code}")),
             file=sys.stderr,
         )
         sys.exit(1)

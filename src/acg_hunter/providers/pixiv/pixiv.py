@@ -7,6 +7,7 @@ import sys
 from http.client import HTTPException
 from urllib.error import HTTPError
 
+from acg_hunter.core.rate_limit import http_error
 from acg_hunter.providers.pixiv.personal import account_action, favorites
 from acg_hunter.providers.pixiv.pixiv_client import Client, Problem, credential, need
 from acg_hunter.providers.pixiv.works import TYPES, bookmarks, profile, search, work
@@ -132,7 +133,7 @@ def run(a):
         if client and client.posted:
             return dict(status="unverified", note="已尝试提交，结果未核实。只读回查，不自动重试。")
         if isinstance(e, HTTPError):
-            return dict(status="error", http=e.code, retry_after=e.headers.get("Retry-After"))
+            return http_error(e)
         return dict(status="error", reason=str(e) if isinstance(e, Problem) else type(e).__name__)
 
 
@@ -140,7 +141,12 @@ def entry():
     sys.stdout.reconfigure(encoding="utf8")
     result = run(parse())
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    sys.exit(int(result["status"] in ("error", "unverified", "not_configured")))
+    sys.exit(
+        int(
+            result["status"]
+            in ("error", "unverified", "not_configured", "rate_limited", "temporarily_unavailable")
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from acg_hunter import USER_AGENT
+from acg_hunter.core.rate_limit import guard, http_error
 
 BASE = "https://zh.moegirl.org.cn"
 
@@ -126,7 +127,7 @@ def search(term, limit=5, chars=1100, find="", direct=False):
         raise ValueError("请提供检索词")
     path = "/" + quote(term, safe="") if direct else "/index.php?" + urlencode({"search": term})
     req = Request(BASE + path, headers={"User-Agent": USER_AGENT})
-    with build_opener(LocalOnly).open(req, timeout=12) as r:
+    with guard(BASE), build_opener(LocalOnly).open(req, timeout=12) as r:
         if r.headers.get_content_type() != "text/html":
             raise ValueError("响应并非网页")
         html = r.read(8000001)
@@ -150,11 +151,11 @@ def entry():
             checked_at=datetime.now(timezone.utc).isoformat(),
         )
     except HTTPError as e:
-        data = {"status": "error", "http": e.code, "retry_after": e.headers.get("Retry-After")}
+        data = http_error(e)
     except (ValueError, OSError, HTTPException) as e:
         data = {"status": "error", "reason": str(e)}
     print(json.dumps(data, ensure_ascii=False, indent=2))
-    sys.exit(int(data["status"] == "error"))
+    sys.exit(int(data["status"] == "error" or "http" in data))
 
 
 if __name__ == "__main__":

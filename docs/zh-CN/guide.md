@@ -8,6 +8,15 @@
 4. [环境变量清单](../../.env.example) 仅作参考，不会自动加载工作目录里的密钥文件。Windows 上的凭据使用旧版三个独立条目。环境变量优先于已存凭据。`ACGH_VAULT=0` 可禁用系统凭据。如果要完全隔离，还需指定新的 ACGH_HOME、移除相关环境变量并检查代理。
 5. 维护项目内的虚拟环境可用 `python scripts/manage.py install --mcp`、`repair --mcp`、`doctor` 和 `uninstall`。卸载只移除该虚拟环境里的 acg-hunter 包，保留依赖、账户和用户数据。uv 环境请用 uv 自己维护。
 
+## 检索限流
+
+公开检索收到 HTTP 429 后，该站点按 `Retry-After` 指定的秒数或日期暂停。缺失或格式无效时等待 60 秒，零或已过期的时间至少等待 1 秒。HTTP 503 仅在带有效等待时间时暂停。等待期间请求立即返回，程序不会自动重试。时间到了可以重新查询。
+
+- `rate_limited` 表示 429，`temporarily_unavailable` 表示带等待时间的 503。查看 `retry_after_seconds` 获取剩余秒数。原始结果的 `cooldown=true` 表示本次由本机拦下，未向该站发送请求。
+- `acgh search` 和 MCP 的 `search_acg` 按来源列出等待秒数。其他来源有可用候选时返回 `partial`。官网搜索遇到限流时，本轮跳过同通道的 Google 补查。配置 Serper 后，官网检索和视频站点搜索共享它的等待时间。
+- 限流按请求主机名区分。Google 网页、Serper 和不同语言的维基百科分别计时。公开 Bangumi、萌娘百科、百度百科、Pixiv、MangaDex、成为小说家和动漫花园也遵守此规则。已发出的并发请求不会被撤回。
+- 同一数据目录下的命令、验收进程和客户端通过 `search-limits.sqlite3` 共享主机名、截止时间和状态码。数据库不可写时仅保留进程内的保护。此规则不自动重放账户操作或文件下载。
+
 ## 账户
 
 在 Windows 本机交互终端运行 `acgh bangumi-login` 或 `acgh pixiv-login`。不要发送令牌或 Cookie 到聊天、工单或命令行。非 Windows 可用可信的密钥管理工具注入环境变量。切勿将登录会话用于第三方账户。

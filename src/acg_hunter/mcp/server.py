@@ -9,6 +9,7 @@ from mcp.types import ToolAnnotations
 
 from acg_hunter import api
 from acg_hunter.cli import doctor
+from acg_hunter.core.rate_limit import Limited
 from acg_hunter.downloaders import dmhy
 from acg_hunter.normalization.characters import resolve
 from acg_hunter.providers.pixiv import pixiv_client, works
@@ -25,6 +26,8 @@ def server(personal=False):
         def guarded(*args, **kw):
             try:
                 return fn(*args, **kw)
+            except Limited as exc:
+                return exc.details
             except Exception as e:
                 return {"status": "error", "reason": type(e).__name__, "http": getattr(e, "code", None)}
 

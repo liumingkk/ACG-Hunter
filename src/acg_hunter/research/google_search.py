@@ -12,6 +12,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from xml.etree import ElementTree
 
 from acg_hunter import USER_AGENT
+from acg_hunter.core.rate_limit import guard, http_error
 
 UA = USER_AGENT
 LOCALES = {
@@ -23,7 +24,7 @@ LOCALES = {
 
 
 def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent": UA}), timeout=12) as r:
+    with guard(url), urlopen(Request(url, headers={"User-Agent": UA}), timeout=12) as r:
         if urlsplit(r.url).hostname not in (
             "www.google.com",
             "news.google.com",
@@ -79,7 +80,7 @@ def organic(query, lang, limit, key):
         data=payload,
         headers={"X-API-KEY": key, "Content-Type": "application/json"},
     )
-    with build_opener(NoRedirect).open(req, timeout=15) as response:
+    with guard(req.full_url), build_opener(NoRedirect).open(req, timeout=15) as response:
         data = json.load(response)
     if not isinstance(data.get("organic"), list):
         raise ValueError("invalid_response")
@@ -145,9 +146,10 @@ def google(query, lang="zh", limit=5, *, allow_news=True):
         ]
         return dict(result, source="Google News RSS", status="news_only", items=rows)
     except HTTPError as e:
-        return dict(
-            result, status="http_error", code=e.code, retry_after=e.headers.get("Retry-After"), items=[]
-        )
+        details = http_error(e)
+        if details["status"] == "error":
+            details["status"] = "http_error"
+        return dict(result, **details, code=e.code, items=[])
     except (
         OSError,
         HTTPException,

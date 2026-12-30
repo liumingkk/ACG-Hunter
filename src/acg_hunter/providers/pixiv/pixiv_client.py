@@ -5,12 +5,14 @@ import json
 import os
 import re
 import sys
+from contextlib import nullcontext
 from html.parser import HTMLParser
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from acg_hunter import USER_AGENT
 from acg_hunter.core import credentials
+from acg_hunter.core.rate_limit import guard
 
 BASE = "https://www.pixiv.net"
 
@@ -144,7 +146,10 @@ class Client:
             )
             data = json.dumps(payload, ensure_ascii=False).encode("utf8")
             self.posted = True
-        with self.opener.open(Request(url, headers=headers, data=data), timeout=18) as r:
+        with (
+            nullcontext() if self.session else guard(BASE),
+            self.opener.open(Request(url, headers=headers, data=data), timeout=18) as r,
+        ):
             raw = r.read(12000001)
             need(r.status == 200 and 0 < len(raw) <= 12000000, "响应异常或超过大小限制")
         if path == "/":
