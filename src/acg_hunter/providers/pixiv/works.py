@@ -61,7 +61,7 @@ def summary(data, novel):
         pages=data.get("pageCount"),
         characters=data.get("textCount", data.get("characterCount")),
         language=data.get("language"),
-        ai_generated=data.get("aiType") == 2,
+        ai_generated=data.get("aiType") in (2, "2"),
         bookmark_count=data.get("bookmarkCount"),
         like_count=data.get("likeCount"),
     )
@@ -121,6 +121,7 @@ def search(client, a):
         status="results" if results else "empty_page",
         query=word,
         kind=a.kind,
+        ai_filter="exclude" if a.no_ai else "include",
         page=a.page,
         reported_total=section.get("total"),
         matched_on_page=len(results),

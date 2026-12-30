@@ -32,6 +32,16 @@ python -B scripts/acceptance.py --live --only manga novel dmhy --timeout 45
 
 可选的 `manga`、`novel`、`dmhy` 分别查 MangaDex、成为小说家和动漫花园的公开目录。仅验证检索结果。下载、P2P 和账户写入不在脚本范围内。
 
+## Pixiv 公开检索
+
+下列可选检查分别用 `--include-ai` 和 `--exclude-ai` 搜索同一日文标签，不读取登录会话。
+
+```powershell
+python -B scripts/acceptance.py --live --only pixiv-illust-include pixiv-illust-exclude pixiv-manga-include pixiv-manga-exclude pixiv-novel-include pixiv-novel-exclude --report ../rc3-pixiv-01.json
+```
+
+检查作品类型、筛选模式、站点及标题或标签是否匹配。`count` 是本次返回条数（每项最多 48 条），`ai_count` 是其中带 AI 标记的条数。排除模式出现已标记的作品即失败。保留模式只要求不主动过滤，当前页可能恰好没有 AI 作品。不同模式的结果由站点单独分页，不能相减推算总数。
+
 ## 单独授权的检查
 
 ```powershell

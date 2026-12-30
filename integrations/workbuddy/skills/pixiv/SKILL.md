@@ -1,6 +1,6 @@
 ---
 name: pixiv
-description: 在 Pixiv（P站、ピクシブ）检索指定作品或角色的插画、漫画和小说，按标签、作者及语言筛选，查询作品详情和作者档案。连接本人账户，查看或编辑公开与私密收藏、标签和备注，查询或提交站内点赞，管理独立的本地喜欢清单。
+description: 在 Pixiv（P站、ピクシブ）检索指定作品或角色的插画、漫画和小说，可选择保留或排除 AI 生成作品，按标签、作者及语言筛选，查询作品详情和作者档案。连接本人账户，查看或编辑公开与私密收藏、标签和备注，查询或提交站内点赞，管理独立的本地喜欢清单。
 ---
 
 # Pixiv 作品与账户
@@ -9,17 +9,23 @@ description: 在 Pixiv（P站、ピクシブ）检索指定作品或角色的插
 
 ## 公开作品
 
+插画、漫画、小说每次搜索都可单独选择是否排除 AI 生成作品。
+
+- 用户说“不过滤 AI”“包含 AI”“都要”或未指定时，用 `--include-ai`，保留平台返回的全部合规候选。包含 AI 也保留其他作品，不能擅自加排除条件。
+- 用户说“排除 AI”“不要 AI”时，用 `--exclude-ai`（兼容旧参数 `--no-ai`）。只排除 Pixiv 标记为 AI 生成的作品，未标记不等于已证实为人工创作。
+- 同一次请求查多类作品或翻页时沿用用户的选择。新请求可以切换。依据返回的 `ai_filter` 说明本次“不过滤 AI”（include）或“排除已标记的 AI 作品”（exclude），无结果时也不要擅自改变条件。
+
 ```powershell
 $x = (Resolve-Path '.\scripts\pixiv.py').Path
-python -B -X utf8 $x search illust 'フリーレン' --tag '葬送のフリーレン' --no-ai --limit 5
-python -B -X utf8 $x search manga '葬送のフリーレン' --match exact --page 1
-python -B -X utf8 $x search novel '葬送のフリーレン' --language ja
+python -B -X utf8 $x search illust 'フリーレン' --tag '葬送のフリーレン' --include-ai --limit 5
+python -B -X utf8 $x search manga '葬送のフリーレン' --match exact --page 1 --exclude-ai
+python -B -X utf8 $x search novel '葬送のフリーレン' --language ja --include-ai
 python -B -X utf8 $x show 'https://www.pixiv.net/novel/show.php?id=30012752'
 python -B -X utf8 $x user 5573616
 ```
 
 - 搜索、作品详情和作者档案不使用账户。优先用作品日文名、角色原名和 Pixiv 标签。按专家既有译名归一化规则核对角色和所属作品。同名时用额外 `--tag` 或 `--author`（作者 UID 或完整昵称）区分。用户指定三类则分别搜索。只返回全年龄条目。
-- `--match tag` 为部分标签，`exact` 为完整标签，`title` 为标题或说明。`--no-ai` 按平台 AI 标记排除，不能保证识别全部 AI 作品。`--language` 使用小说语言代码。附加标签、作者及语言在当页过滤，`empty_page` 时可按 next_page 翻页，必要时换译名或放宽匹配。reported_total 是平台报告的总数。
+- `--match tag` 为部分标签，`exact` 为完整标签，`title` 为标题或说明。`--language` 使用小说语言代码。附加标签、作者及语言在当页过滤，`empty_page` 时可按 next_page 翻页，必要时换译名或放宽匹配。reported_total 是平台报告的总数。
 - 作品参数 `$work` 接受原站作品链接或 `illust:编号`、`manga:编号`、`novel:编号`。小说与插画编号独立。给出标题、作者、标签、页数或字数及原链接，不输出小说全文。遇到 HTTP 403、429、登录限制、验证或超时，明确区分请求失败与空结果，遵守 Retry-After。
 
 ## 连接账户

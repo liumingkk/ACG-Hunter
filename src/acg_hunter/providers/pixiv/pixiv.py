@@ -27,7 +27,18 @@ def parse(argv=None):
     s.add_argument("--tag", action="append", default=[])
     s.add_argument("--author")
     s.add_argument("--language")
-    s.add_argument("--no-ai", action="store_true")
+    ai = s.add_mutually_exclusive_group()
+    ai.add_argument(
+        "--include-ai", dest="no_ai", action="store_false", help="保留 AI 作品和其他作品（默认）"
+    )
+    ai.add_argument(
+        "--exclude-ai",
+        "--no-ai",
+        dest="no_ai",
+        action="store_true",
+        help="排除 Pixiv 标记为 AI 生成的作品",
+    )
+    s.set_defaults(no_ai=False)
     s.add_argument("--limit", type=int, default=5)
     b = sub.add_parser("bookmarks")
     b.add_argument("kind", choices=["art", *TYPES])

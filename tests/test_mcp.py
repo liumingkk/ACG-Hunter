@@ -29,6 +29,11 @@ class McpTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(len(tools), 9 if private else 7)
                 self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
                 self.assertEqual("get_pixiv_bookmarks" in {t.name for t in tools}, private)
+                pixiv = next(t for t in tools if t.name == "search_pixiv")
+                option = pixiv.inputSchema["properties"]["no_ai"]
+                self.assertEqual(option["type"], "boolean")
+                self.assertIs(option["default"], False)
+                self.assertIn("no_ai=true", pixiv.description)
                 r = await client.call_tool("resolve_character", {"name": "雷姆"})
                 self.assertFalse(r.isError)
                 self.assertIn("35615", r.content[0].text)

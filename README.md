@@ -12,7 +12,7 @@
 .\acgh.cmd doctor
 .\acgh.cmd aliases 雷姆
 .\acgh.cmd search 水瀬いのり --kind seiyu --stage primary --limit 3
-.\acgh.cmd pixiv search manga 葬送のフリーレン --no-ai --limit 3
+.\acgh.cmd pixiv search manga 葬送のフリーレン --include-ai --limit 3
 ```
 
 在其他系统上或使用自己的虚拟环境时，可用 `python -m pip install .` 安装基础 CLI。要启用 MCP，请用 `python -m pip install ".[mcp]"`。基础检索只依赖 Python 标准库。开发者可使用 `uv sync --locked --extra mcp` 和 `uv run --no-sync acgh doctor`。
@@ -33,6 +33,8 @@
 | 运行公开查询 MCP | `acgh mcp serve` |
 
 `acgh --help` 列出各入口。`acgh search` 按来源返回统一的候选字段并按链接去重。候选不代表已核实结论。Google 路径可能使用已配置的 Serper 额度，`--stage primary` 仅查询 Bangumi 和萌娘百科。
+
+Pixiv 搜索插画（`illust`）、漫画（`manga`）、小说（`novel`）时，`--include-ai` 保留 AI 和其他作品（默认），`--exclude-ai` 或旧参数 `--no-ai` 排除平台已标记的 AI 作品。MCP 的 `search_pixiv` 和 Python 的 `pixiv_search` 都用布尔参数 `no_ai`，设为假时保留，设为真时排除。结果的 `ai_filter` 显示本次选择。未标记的作品仍可能用过 AI。
 
 本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
 

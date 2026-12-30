@@ -32,7 +32,13 @@ PUBLIC = {
     "baike": ZH,
     "google": OFFICIAL,
 }
+PIXIV = {
+    f"pixiv-{kind}-{mode}": (kind, mode)
+    for kind in ("illust", "manga", "novel")
+    for mode in ("include", "exclude")
+}
 CHECKS = {
+    **dict.fromkeys(PIXIV, JP),
     **PUBLIC,
     "manga": "Frieren",
     "novel": "転生したらスライムだった件",
@@ -103,6 +109,24 @@ def query(name):
         me = bangumi.api("/v0/me", token=bangumi_auth.validate(secret))
         uid = me.get("id")
         return {"status": "passed" if type(uid) is int and uid > 0 else "invalid_response"}
+    if name in PIXIV:
+        from acg_hunter.providers.pixiv import pixiv
+
+        kind, mode = PIXIV[name]
+        opts = pixiv.parse(["search", kind, term, f"--{mode}-ai", "--limit", "48"])
+        data = pixiv.search(pixiv.Client(), opts)
+        rows = data["items"]
+        if data["ai_filter"] != mode or any(
+            row["kind"] != kind or type(row["ai_generated"]) is not bool for row in rows
+        ):
+            return {"status": "invalid_response"}
+        flagged = sum(row["ai_generated"] for row in rows)
+        if mode == "exclude" and flagged:
+            return {"status": "mismatch", "count": len(rows), "ai_count": flagged}
+        candidates = [
+            {"url": row["url"], "title": " ".join([row["title"], *row["tags"]])} for row in rows
+        ]
+        return dict(match(candidates, {"www.pixiv.net"}, TITLES), ai_count=flagged)
     if name == "pixiv-account":
         from acg_hunter.providers.pixiv.pixiv_client import Client
 
@@ -222,7 +246,7 @@ def run_one(name, timeout):
             return {"status": "worker_error"}
         # Only fixed status codes and numeric diagnostics can enter reports.
         safe = {"status": result["status"]}
-        for field in ("count", "http"):
+        for field in ("count", "http", "ai_count"):
             if type(result.get(field)) is int:
                 safe[field] = result[field]
         return safe
@@ -259,7 +283,9 @@ def main(argv=None):
         metavar="CHECK",
         help="Default: "
         + ", ".join(PUBLIC)
-        + ". Optional catalogues: manga, novel, dmhy. Private identity: bangumi-account, pixiv-account. Paid search: serper.",
+        + ". Optional catalogues: manga, novel, dmhy, "
+        + ", ".join(PIXIV)
+        + ". Private identity: bangumi-account, pixiv-account. Paid search: serper.",
     )
     parser.add_argument(
         "--live",

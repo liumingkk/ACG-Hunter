@@ -146,6 +146,32 @@ class Acceptance(unittest.TestCase):
             client.return_value.login.return_value.uid = "456"
             self.assertEqual(runner.probe("pixiv-account"), {"status": "invalid_response"})
 
+    def test_pixiv_public_modes(self):
+        from acg_hunter.providers.pixiv import pixiv
+
+        row = dict(
+            title="Demo",
+            tags=[runner.JP],
+            kind="manga",
+            ai_generated=True,
+            url="https://www.pixiv.net/artworks/123",
+        )
+        page = {"ai_filter": "include", "items": [row]}
+        with (
+            patch.object(pixiv, "search", return_value=page),
+            patch.object(runner.credentials, "read", side_effect=AssertionError),
+        ):
+            self.assertEqual(
+                runner.probe("pixiv-manga-include"), {"status": "passed", "count": 1, "ai_count": 1}
+            )
+            self.assertEqual(runner.probe("pixiv-manga-exclude")["status"], "invalid_response")
+            page["ai_filter"] = "exclude"
+            self.assertEqual(runner.probe("pixiv-manga-exclude")["status"], "mismatch")
+            row["ai_generated"] = False
+            self.assertEqual(runner.probe("pixiv-manga-exclude")["status"], "passed")
+            row["url"] = "https://example.org/123"
+            self.assertEqual(runner.probe("pixiv-manga-exclude")["status"], "invalid_response")
+
     def test_false_positives(self):
         for rows, expected in [
             ([], "empty"),

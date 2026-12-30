@@ -130,6 +130,8 @@ def search(
 def pixiv_search(keyword, kind="illust", limit=5, no_ai=False):
     from .providers.pixiv import pixiv_client, works
 
+    if type(no_ai) is not bool:
+        raise ValueError("no_ai must be a boolean")
     if kind not in works.TYPES or not 1 <= limit <= 20:
         raise ValueError("Invalid type or limit")
     return works.search(
