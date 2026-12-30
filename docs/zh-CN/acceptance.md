@@ -1,0 +1,60 @@
+# RC3 真实环境验收
+
+在项目根目录使用 Python 3.11 或更高版本。脚本从当前源码目录加载适配器，只依赖 Python 标准库。输出中的 `version` 表示核心包版本，`revision` 标明 Git 提交。RC3 开发期间可据此区分基于同一发行版的多次测试。
+
+## 先预览
+
+```powershell
+python -B scripts/acceptance.py
+python -B scripts/acceptance.py --only bangumi wiki-ja
+```
+
+默认输出 `mode=plan`，只列出将执行的检查。`planned` 表示尚未运行。`--only` 指定的清单会替换默认清单，重复项只执行一次。
+
+## 联网检查
+
+以下命令会发出真实请求。选择符合本次授权范围的一条运行。用 `--report` 将与标准输出相同的 UTF-8 JSON 写入新文件，父目录须已存在。建议保存到仓库外。文件已存在时，脚本在发起请求前退出。
+
+```powershell
+python -B scripts/acceptance.py --live --report ../rc3-public-01.json
+python -B scripts/acceptance.py --live --only bangumi moegirl wiki-zh wiki-ja baike
+python -B scripts/acceptance.py --live --only manga novel dmhy --timeout 45
+```
+
+| 默认项 | 查询与通过条件 |
+| --- | --- |
+| `bangumi` | 用日文原名搜索《葬送的芙莉莲》，要求动画类型、标题相符且链接指向 bgm.tv |
+| `moegirl`、`wiki-zh`、`baike` | 用中文名查询，在各自站内匹配简繁中文、日文或英文标题 |
+| `wiki-ja` | 用「水瀬いのり」检索日语维基百科声优条目，排除消歧义页 |
+| `google` | 用「葬送のフリーレン 公式」查公开网页，要求前十条中出现 frieren-anime.jp 或其 www 域名和对应标题 |
+
+默认六项分别运行，互不补位。公开检查会隔离项目账户凭据、Serper、Google CSE 和 Windows 凭据库。Google 网页要求验证时直接报告，新闻结果不计入通过。测试匹配固定样例，站点改名、结果排序变化等也可能导致未命中。
+
+可选的 `manga`、`novel`、`dmhy` 分别查 MangaDex、成为小说家和动漫花园的公开目录。仅验证检索结果。下载、P2P 和账户写入不在脚本范围内。
+
+## 单独授权的检查
+
+```powershell
+python -B scripts/acceptance.py --live --only bangumi-account pixiv-account
+python -B scripts/acceptance.py --live --only serper
+```
+
+- `bangumi-account` 只读 `/v0/me` 并核验账号 ID 格式。`pixiv-account` 只读首页并将登录身份与本机会话比对。这样只能确认会话，收藏和修改权限需另测。
+- `serper` 调用一次 Serper 搜索，可能消耗额度。只在明确需要验证该通道时选择。脚本不会自动重试。
+- 各检查沿用项目代理设置。以上三项分别使用项目既有的凭据读取方式，环境变量优先，其次为已启用的 Windows 凭据库。命令行不接收密钥。
+
+## 解读结果
+
+每项在独立进程中顺序运行，超时上限默认 30 秒，可设为 1–120 秒。单项失败后继续下一项。报告记录固定用例、提供方、耗时、状态和可用的条数或 HTTP 状态码，过滤原始响应、异常详情、凭据及账户资料。
+
+| 状态 | 含义 |
+| --- | --- |
+| `passed` | 命中预期样例或身份核验成功 |
+| `empty`、`mismatch` | 结果为空，或未匹配目标 |
+| `invalid_response` | 结构、域名或身份校验未通过 |
+| `http_error`、`network_error`、`timeout` | HTTP 错误、网络异常或超时 |
+| `verification_required`、`javascript_required`、`no_readable_results`、`unavailable` | Google 返回验证页面、依赖 JavaScript、无可读结果或通道不可用 |
+| `missing_credential`、`config_error` | 缺少所选服务凭据或配置无效 |
+| `worker_error`、`internal_error` | 子进程异常或未分类的内部错误 |
+
+退出码 0 表示预览成功或所选检查全部通过，1 表示存在未通过项，2 表示参数或报告路径错误。自动化读取报告时，同时检查 `mode == "live"` 与 `summary.failed == 0`。日常 CI 执行 `scripts/check.py` 中的离线测试，真实联网验收单独启动。

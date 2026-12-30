@@ -12,6 +12,10 @@ python scripts/sbom.py --check
 
 Tests use temporary settings and synthetic responses. Windows users with the separate media runtime can pass `--video` to `scripts/check.py`. Never use real credentials, private responses or paid searches as fixtures. Keep MCP read-only. Test schema and adapter changes together.
 
+## Provider acceptance
+
+Run `python -B scripts/acceptance.py` from a checkout to preview the public checks offline. Use `--live` for actual requests and `--report ../acceptance-01.json` for a new report. Identity checks and the paid Serper check require explicit selection with `--only`. Keep live runs separate from CI. See the [acceptance guide](docs/zh-CN/acceptance.md).
+
 ## Local release
 
 Populate the build cache with `uv build` on a trusted machine. Keep the build dependencies pinned in `compliance/DEPENDENCY_LICENSES.json` available to uv. Run from a clean checkout with Git and uv on PATH. The commands below write to new directories.

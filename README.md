@@ -36,6 +36,10 @@
 
 本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
 
+## RC3 开发验收
+
+在源码根目录运行 `python -B scripts/acceptance.py` 预览公开数据源检查。联网执行、可选账户身份检查、Serper 额度及 JSON 报告见[真实环境验收指南](docs/zh-CN/acceptance.md)。
+
 ## 客户端与发布
 
 - [WorkBuddy](integrations/workbuddy/) 使用 `python scripts/build_workbuddy.py` 生成的 ZIP，其中包含独立运行所需的核心代码和旧命令入口。源码模板目录不可单独安装。仓库未包含个人头像或账户数据。
