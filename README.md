@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
 
-**RC2.1（2.0.0rc2.post1）** 将 WorkBuddy 专家的八项技能拆成可独立安装的 Python 包。可以只用终端查资料，也可以通过 MCP 接入支持标准输入输出的客户端。项目使用后端请求，无需启动浏览器。
+**RC3（2.0.0rc3）** 支持终端、MCP 和 WorkBuddy。公开检索直接请求后端，无需启动浏览器。此版本增加了可选的联网验收、Pixiv 作品筛选和跨进程限流保护。
 
 ## 五分钟上手
 
@@ -38,7 +38,9 @@ Pixiv 搜索插画（`illust`）、漫画（`manga`）、小说（`novel`）时�
 
 本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
 
-## RC3 开发验收
+## RC3 联网验收
+
+Google 网页直连可能要求 JavaScript。配置 Serper 可独立检索官网，可能消耗额度。遇到限流时，查看 [剩余等待时间](docs/zh-CN/guide.md#检索限流)，其他可用来源仍会返回候选。
 
 在源码根目录运行 `python -B scripts/acceptance.py` 预览公开数据源检查。联网执行、可选账户身份检查、Serper 额度及 JSON 报告见[真实环境验收指南](docs/zh-CN/acceptance.md)。
 

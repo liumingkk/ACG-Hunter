@@ -19,6 +19,10 @@ def inventory():
     expected = sorted((p["name"], p["version"]) for p in lock["package"] if p["name"] != "acg-hunter")
     if expected != sorted((r["name"], r["version"]) for r in rows if r["group"] == "mcp"):
         raise ValueError("Review license inventory after dependency changes")
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf8"))
+    build = {f"{r['name']}=={r['version']}" for r in rows if r["group"] == "build"}
+    if not set(project["build-system"]["requires"]).issubset(build):
+        raise ValueError("Review build backend pins")
     media = (ROOT / "src/acg_hunter/video/setup_runtime.py").read_text("utf8")
     pins = re.findall(r"([\w-]+)==([\d.]+) --hash", media)
     pins += re.findall(r"/(mediabunny)-([\d.]+)\.tgz", media)
@@ -65,7 +69,8 @@ def generate():
                 versionInfo=v,
                 downloadLocation=location,
                 licenseDeclared=license_id,
-                comment=f"{group} metadata: {declared}",
+                comment=f"{group} metadata: {declared}"
+                + (f". {r['evidence']}" if "evidence" in r else ""),
                 externalRefs=[
                     dict(
                         referenceCategory="PACKAGE-MANAGER",
@@ -77,7 +82,7 @@ def generate():
         )
         kind = "BUILD_DEPENDENCY_OF" if group == "build" else "OPTIONAL_DEPENDENCY_OF"
         links.append(dict(spdxElementId=key, relationshipType=kind, relatedSpdxElement=root))
-    created = "2026-12-29T16:57:57Z"
+    created = "2026-12-30T09:31:32Z"
     uid = uuid.uuid5(uuid.NAMESPACE_URL, created + json.dumps(packages, sort_keys=True))
     return dict(
         spdxVersion="SPDX-2.3",

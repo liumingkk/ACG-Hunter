@@ -33,7 +33,8 @@
     "name": "trove-classifiers",
     "version": "2026.9.21.13",
     "group": "build",
-    "declared": "Apache-2.0"
+    "declared": "Apache-2.0",
+    "evidence": "Wheel classifier and bundled Apache License 2.0 text"
   },
   {
     "name": "annotated-types",
@@ -171,7 +172,8 @@
     "name": "pywin32",
     "version": "312",
     "group": "mcp",
-    "declared": "PSF"
+    "declared": "PSF",
+    "evidence": "Wheel METADATA and component notices under dist-info/licenses"
   },
   {
     "name": "referencing",
@@ -189,7 +191,8 @@
     "name": "rpds-py",
     "version": "2026.9.1",
     "group": "mcp",
-    "declared": "MIT"
+    "declared": "MIT",
+    "evidence": "Locked CPython 3.11 macOS x86_64 wheel METADATA, SHA-256 verified"
   },
   {
     "name": "sse-starlette",
@@ -225,13 +228,15 @@
     "name": "libtorrent",
     "version": "2.1.3",
     "group": "media",
-    "declared": "BSD"
+    "declared": "BSD",
+    "evidence": "Wheel METADATA, BSD variant unspecified"
   },
   {
     "name": "mediabunny",
     "version": "1.66.8",
     "group": "media",
-    "declared": "MPL-2.0"
+    "declared": "MPL-2.0",
+    "evidence": "Bundled LICENSE from the pinned npm archive"
   },
   {
     "name": "nodejs-wheel-binaries",

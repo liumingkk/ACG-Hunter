@@ -1,3 +1,11 @@
+# RC3 (2.0.0rc3) — 2026-12-30
+
+- Added an offline preview and opt-in acceptance checks for public catalogues, account identity and Serper. Reports omit credentials and raw responses.
+- Added explicit Pixiv search switches for illustrations, manga and novels. The default keeps AI-labelled works. Use `--exclude-ai` or the existing `--no-ai` to omit them.
+- Public searches now share per-host cooldowns across processes. HTTP 429 and HTTP 503 with a valid Retry-After report the remaining wait. Other sources can still return results.
+- Direct Google web search may require JavaScript. Serper is checked separately and can consume quota.
+- Refreshed the SPDX inventory without changing dependency versions. See `compliance/LICENSE_AUDIT.md` for outstanding distribution checks.
+
 # RC2.1 (2.0.0rc2.post1)
 
 - Serialized SQLite state reads across range workers. Pause and cancel now take effect through final file validation. A failed publication rolls back the pending saved state.
