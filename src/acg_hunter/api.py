@@ -119,6 +119,8 @@ def search(
         if v not in ("ok", "candidates", "empty", "unconfirmed", "news_only")
     ]
     status = ("partial" if errors else "results") if items else ("error" if errors else "empty")
+    if data.get("stopped_at"):
+        status = "partial" if items else ("error" if errors else "empty")
     return dict(
         status=status,
         query=keyword,

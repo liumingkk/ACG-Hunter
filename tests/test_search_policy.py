@@ -123,6 +123,7 @@ class SearchPolicy(TestCase):
             response["query"]["pages"] = [base]
             data = api.search("葬送的芙莉莲", stage="secondary", media_type="anime", fail_fast=True)
             self.assertEqual(data["stopped_at"], "wikipedia")
+            self.assertEqual(data["status"], "partial")
             self.assertIn("warning", data)
             args.revision = None
             self.assertIn("warning", wiki.read(args))

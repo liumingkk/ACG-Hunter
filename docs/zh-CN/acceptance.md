@@ -71,3 +71,10 @@ python -B scripts/acceptance.py --live --only serper
 验收与普通查询共享[站点等待时间](guide.md#检索限流)。等待期间仍记为未通过。Serper 成功只说明该通道命中官网，Google 网页直连仍单独验收。
 
 退出码 0 表示预览成功或所选检查全部通过，1 表示存在未通过项，2 表示参数或报告路径错误。自动化读取报告时，同时检查 `mode == "live"` 与 `summary.failed == 0`。日常 CI 执行 `scripts/check.py` 中的离线测试，真实联网验收单独启动。
+
+## WorkBuddy 检索回归
+
+- 先用临时目录、合成响应执行 `scripts/check.py`。确认综合查询 `--fail-fast` 的首个失败会返回 `stopped_at` 并以非零退出。MCP 的 `search_acg` 对应用 `fail_fast=true` 和 `media_type="anime"`。普通模式保留并行查证和部分成功。
+- 仅 Windows 的 WorkBuddy 启动器检查遗留的回环 4818 代理。仅当继承的代理均匹配该旧地址、系统 HTTP 和 HTTPS 指向同一代理且监听进程属于 iKuuu 内核时，启动器才调整子进程。显式 `ACGH_PROXY` 和配置文件中的 proxy 优先。不写注册表，不发网络探测请求。
+- 允许公开联网时，从 WorkBuddy 插件根目录用 `python -B skills/wikipedia-research/scripts/wiki.py read "葬送的芙莉莲" --lang zh --type anime --find MADHOUSE` 核对动画分条、修订及正文。不可用漫画主条目替代动画证据。
+- 真实模型需另测。明确要求“失败即停，不重试”后，检查整个会话在首次失败后是否还有工具调用。进程内停止不能约束客户端重新启动另一个进程。
