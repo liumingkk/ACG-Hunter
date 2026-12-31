@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,14 @@ class History(unittest.TestCase):
         self.assertIn("sensitive", audit.inspect(b"e" * 40))
 
     def test_deleted_secret_and_annotated_tag(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(audit, "ROOT", Path(tmp)):
+        # A synthetic repository must not inherit the caller's index, signing hooks or identity.
+        clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        clean.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(audit, "ROOT", Path(tmp)),
+            patch.dict(os.environ, clean, clear=True),
+        ):
 
             def git(*args):
                 subprocess.run(
