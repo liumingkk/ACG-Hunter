@@ -1,3 +1,11 @@
+# 2.0.0 — 2027-01-01
+
+- Install the standalone CLI from a local wheel or use the WorkBuddy bundle with eight skills. The optional MCP server exposes read-only tools.
+- Search across ACGN sources with character aliases, Chinese animation article selection and optional fail-fast behavior. Pixiv searches can include or exclude AI-labelled works.
+- Manage Bangumi collections and progress, Pixiv bookmarks and authorized downloads. Media runtimes remain separate.
+- Since RC4, record the maintainer’s contribution statement, validate license and notice files across all four packages, exclude local avatar folders and generate the test image fixture locally.
+- Verify downloads against SHA256SUMS.txt. BUILD.json identifies the source commit. The SPDX inventory covers project dependencies and optional components.
+
 # RC4 (2.0.0rc4) — 2026-12-31
 
 - Resolve dynamic WorkBuddy loopback proxies before lookup when Windows and the iKuuu listener agree. Preserve explicit settings.

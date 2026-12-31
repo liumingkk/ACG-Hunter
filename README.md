@@ -2,7 +2,19 @@
 
 [English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
 
-**RC4（2.0.0rc4）** 支持终端、MCP 和 WorkBuddy。公开检索直接请求后端，无需启动浏览器。查中文电视动画用 `--type anime` 优先定位动画分条。指定 `--fail-fast` 后，综合查询串行执行，在首次失败或未命中时停止。用法和边界见[验收指南](docs/zh-CN/acceptance.md)和[公开前审查](compliance/PUBLIC_REVIEW.md)。
+**[v2.0.0 正式版](https://github.com/liumingkk/ACG-Hunter/releases/tag/v2.0.0)** 支持终端、MCP 和 WorkBuddy。公开检索直接请求后端，无需启动浏览器。查中文电视动画用 `--type anime` 优先定位动画分条。指定 `--fail-fast` 后，综合查询串行执行，在首次失败或未命中时停止。用法和边界见[验收指南](docs/zh-CN/acceptance.md)和[公开前审查](compliance/PUBLIC_REVIEW.md)。
+
+## 下载安装
+
+从 [GitHub Releases](https://github.com/liumingkk/ACG-Hunter/releases/tag/v2.0.0) 选择一个入口。需要核对文件时，用 `SHA256SUMS.txt` 检查对应的 SHA-256。
+
+| 使用场景 | 选择的文件 |
+| --- | --- |
+| 本地终端和 MCP | 下载 `acg_hunter-2.0.0-py3-none-any.whl`，在虚拟环境运行 `python -m pip install ./acg_hunter-2.0.0-py3-none-any.whl` |
+| WorkBuddy | 使用 `acg-hunter-workbuddy-2.0.0.zip`，保留顶层插件目录和隐藏清单 |
+| 源码安装或开发 | 解压 `ACG-Hunter-2.0.0-source.zip`，按下文操作 |
+
+WorkBuddy 包与源码包在 Windows 上请解压到不同目录。发布附件不包含个人头像、凭据、VPN 客户端或可选媒体运行时。
 
 ## 五分钟上手
 
@@ -38,7 +50,7 @@ Pixiv 搜索插画（`illust`）、漫画（`manga`）、小说（`novel`）时�
 
 本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
 
-## RC4 联网验收
+## 联网验收
 
 Google 网页直连可能要求 JavaScript。配置 Serper 可独立检索官网，可能消耗额度。遇到限流时，查看 [剩余等待时间](docs/zh-CN/guide.md#检索限流)，其他可用来源仍会返回候选。
 
@@ -56,4 +68,4 @@ Google 网页直连可能要求 JavaScript。配置 Serper 可独立检索官网
 
 视频依赖和 BT 引擎的自动适配面向 Windows x64。视频使用 Mediabunny 复制音视频轨道，不依赖 FFmpeg。iKuuu 客户端控制和系统凭据管理器仅支持 Windows。跨平台测试已写入 CI，其他系统上的实际兼容性以运行结果为准。
 
-当前为本地候选发布版。可授权的原创代码采用 [Apache-2.0](LICENSE)。见[许可审查](compliance/LICENSE_AUDIT.md)、[来源记录](compliance/PROVENANCE.md)和[软件物料清单](compliance/SBOM.spdx.json)。维护者确认与分发范围见[权属记录](compliance/RIGHTS.md)。
+可授权的原创代码采用 [Apache-2.0](LICENSE)。见[许可审查](compliance/LICENSE_AUDIT.md)、[来源记录](compliance/PROVENANCE.md)和[软件物料清单](compliance/SBOM.spdx.json)。维护者确认与分发范围见[权属记录](compliance/RIGHTS.md)。

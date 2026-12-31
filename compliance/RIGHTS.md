@@ -28,4 +28,4 @@
 - 本次范围限于源码 ZIP、WorkBuddy ZIP、Python wheel 和 sdist。RC4 的四种归档均已逐份核对 `LICENSE`、`NOTICE` 与 `THIRD_PARTY_NOTICES.md`，共 12 项与标签一致。根 LICENSE 已与 [Apache 官方文本](https://www.apache.org/licenses/LICENSE-2.0.txt) 核对。
 - [Ghost Downloader 3](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/8459b75a3f31/LICENSE) 和 [VideoDown](https://github.com/kamiertop/videodown/blob/041eb2c7730a/LICENSE) 受各自许可约束。没有将其代码或授权纳入本项目的 Apache 授权。上游快照、旧插件包和本机安装目录均不发布。
 - Python、系统组件、媒体引擎、可选 MCP 依赖和站点资源均由外部提供。详见[依赖审核](LICENSE_AUDIT.md)及[第三方说明](../THIRD_PARTY_NOTICES.md)。本次不批准捆绑第三方二进制文件。如要改变分发方式，应重新核对实际交付的全部组件。
-- 每次发布复核相对 RC4 的变更、所有新增来源和历史扫描。构建时按格式验证三份法律文件的位置和内容。正式标签、可见性和对外发布由维护者另行决定。
+- 每次发布复核相对 RC4 的变更、所有新增来源和历史扫描。构建时按格式验证三份法律文件的位置和内容。维护者已授权在 v2.0.0 验收通过后公开仓库并发布 GitHub Release。本次范围不包括 PyPI。
