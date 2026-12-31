@@ -75,6 +75,6 @@ python -B scripts/acceptance.py --live --only serper
 ## WorkBuddy 检索回归
 
 - 先用临时目录、合成响应执行 `scripts/check.py`。确认综合查询 `--fail-fast` 的首个失败会返回 `stopped_at` 并以非零退出。MCP 的 `search_acg` 对应用 `fail_fast=true` 和 `media_type="anime"`。普通模式保留并行查证和部分成功。
-- 仅 Windows 的 WorkBuddy 启动器检查遗留的回环 4818 代理。仅当继承的代理均匹配该旧地址、系统 HTTP 和 HTTPS 指向同一代理且监听进程属于 iKuuu 内核时，启动器才调整子进程。显式 `ACGH_PROXY` 和配置文件中的 proxy 优先。不写注册表，不发网络探测请求。
+- 仅 Windows 的 WorkBuddy 启动器检查继承的本机代理。WorkBuddy 任务可能分配动态端口。仅当继承的 HTTP 与 HTTPS 代理均指向无认证的同一回环端口（旧版 4818 允许单项）、未混用其他路由、系统 HTTP 和 HTTPS 指向同一代理且监听进程属于 iKuuu 内核时，启动器才调整子进程。显式 `ACGH_PROXY` 和配置文件中的 proxy 优先。不写注册表，不发网络探测请求。
 - 允许公开联网时，从 WorkBuddy 插件根目录用 `python -B skills/wikipedia-research/scripts/wiki.py read "葬送的芙莉莲" --lang zh --type anime --find MADHOUSE` 核对动画分条、修订及正文。不可用漫画主条目替代动画证据。
 - 真实模型需另测。明确要求“失败即停，不重试”后，检查整个会话在首次失败后是否还有工具调用。进程内停止不能约束客户端重新启动另一个进程。

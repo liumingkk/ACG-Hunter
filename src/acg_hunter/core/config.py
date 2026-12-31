@@ -33,18 +33,37 @@ def config_path():
 
 
 def workbuddy_proxy():
-    """Resolve a known stale launcher proxy before the first request, without probing."""
+    """Resolve inherited WorkBuddy loopback proxies before the first request, without probing."""
     from subprocess import SubprocessError
     from urllib import request
 
     from acg_hunter.proxy.vpn_status import local_status
 
     inherited = request.getproxies_environment()
-    stale = {"http://127.0.0.1:4818", "http://localhost:4818"}
     affected = [k for k in ("http", "https", "all") if k in inherited]
-    if not affected or any(inherited[k].rstrip("/").lower() not in stale for k in affected):
+    if not affected:
         return
     try:
+        # A WorkBuddy task may receive a fresh port each time. Never replace a
+        # remote, credentialed, split or explicitly configured route.
+        ports = set()
+        for key in affected:
+            value = inherited[key]
+            parsed = urlsplit(value)
+            if (
+                parsed.scheme != "http"
+                or parsed.hostname not in ("127.0.0.1", "localhost", "::1")
+                or not parsed.port
+                or parsed.username is not None
+                or parsed.path not in ("", "/")
+                or parsed.query
+                or parsed.fragment
+                or not value.isprintable()
+            ):
+                return
+            ports.add(parsed.port)
+        if len(ports) != 1 or (4818 not in ports and not {"http", "https"}.issubset(affected)):
+            return
         system = request.getproxies_registry()
         proxy = system.get("https")
         if not proxy or system.get("http") != proxy:

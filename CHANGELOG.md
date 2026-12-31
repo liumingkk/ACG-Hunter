@@ -1,6 +1,6 @@
 # RC4 (2.0.0rc4) — 2026-12-31
 
-- Resolve the known stale WorkBuddy loopback proxy before lookup when Windows and the iKuuu listener agree. Preserve explicit settings.
+- Resolve dynamic WorkBuddy loopback proxies before lookup when Windows and the iKuuu listener agree. Preserve explicit settings.
 - Prefer animation articles on Chinese Wikipedia. Report uncertain matches, preserve page IDs and verify revisions.
 - Add sequential fail-fast search across the CLI, MCP and WorkBuddy, with explicit partial results and stop reasons.
 - Add repository history checks, pre-Git source review, contribution templates and expanded third-party evidence. Public distribution remains under review.

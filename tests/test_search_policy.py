@@ -39,6 +39,36 @@ class SearchPolicy(TestCase):
             self.assertEqual(os.environ["https_proxy"], new)
             self.assertEqual(os.environ["no_proxy"], "example.org")
 
+    def test_dynamic_workbuddy_port(self):
+        new = "http://127.0.0.1:12017"
+        old = "http://127.0.0.1:39425"
+        with (
+            patch.dict(os.environ, {"http_proxy": old, "https_proxy": old}, clear=True),
+            patch.object(
+                request, "getproxies_registry", create=True, return_value={"http": new, "https": new}
+            ) as system,
+            patch.object(
+                vpn_status, "local_status", return_value=dict(proxy_http=new, proxy_owned_by_core=True)
+            ),
+        ):
+            for other in [
+                "http://localhost:39426",
+                "socks5://localhost:39425",
+                "http://example.org:39425",
+                "http://user@localhost:39425",
+                "http://localhost:bad",
+                "http://localhost:39425/path",
+            ]:
+                os.environ["https_proxy"] = other
+                config.workbuddy_proxy()
+                self.assertEqual(os.environ["http_proxy"], old)
+                self.assertEqual(os.environ["https_proxy"], other)
+            system.assert_not_called()
+            os.environ["https_proxy"] = old
+            config.workbuddy_proxy()
+            self.assertEqual(request.getproxies_environment()["https"], new)
+            self.assertEqual(request.getproxies_environment()["http"], new)
+
     def test_explicit_and_non_workbuddy(self):
         with (
             patch.object(config, "workbuddy_proxy") as hook,
