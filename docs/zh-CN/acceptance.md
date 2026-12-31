@@ -1,6 +1,6 @@
-# RC3 真实环境验收
+# RC4 真实环境验收
 
-在项目根目录使用 Python 3.11 或更高版本。脚本从当前源码目录加载适配器，只依赖 Python 标准库。输出中的 `version` 表示核心包版本，`revision` 标明 Git 提交。RC3 开发期间可据此区分基于同一发行版的多次测试。
+在项目根目录使用 Python 3.11 或更高版本。脚本从当前源码目录加载适配器，只依赖 Python 标准库。输出中的 `version` 表示核心包版本，`revision` 标明 Git 提交。RC4 开发期间可据此区分基于同一发行版的多次测试。
 
 ## 先预览
 
@@ -16,7 +16,7 @@ python -B scripts/acceptance.py --only bangumi wiki-ja
 以下命令会发出真实请求。选择符合本次授权范围的一条运行。用 `--report` 将与标准输出相同的 UTF-8 JSON 写入新文件，父目录须已存在。建议保存到仓库外。文件已存在时，脚本在发起请求前退出。
 
 ```powershell
-python -B scripts/acceptance.py --live --report ../rc3-public-01.json
+python -B scripts/acceptance.py --live --report ../rc4-public-01.json
 python -B scripts/acceptance.py --live --only bangumi moegirl wiki-zh wiki-ja baike
 python -B scripts/acceptance.py --live --only manga novel dmhy --timeout 45
 ```
@@ -37,7 +37,7 @@ python -B scripts/acceptance.py --live --only manga novel dmhy --timeout 45
 下列可选检查分别用 `--include-ai` 和 `--exclude-ai` 搜索同一日文标签，不读取登录会话。
 
 ```powershell
-python -B scripts/acceptance.py --live --only pixiv-illust-include pixiv-illust-exclude pixiv-manga-include pixiv-manga-exclude pixiv-novel-include pixiv-novel-exclude --report ../rc3-pixiv-01.json
+python -B scripts/acceptance.py --live --only pixiv-illust-include pixiv-illust-exclude pixiv-manga-include pixiv-manga-exclude pixiv-novel-include pixiv-novel-exclude --report ../rc4-pixiv-01.json
 ```
 
 检查作品类型、筛选模式、站点及标题或标签是否匹配。`count` 是本次返回条数（每项最多 48 条），`ai_count` 是其中带 AI 标记的条数。排除模式出现已标记的作品即失败。保留模式只要求不主动过滤，当前页可能恰好没有 AI 作品。不同模式的结果由站点单独分页，不能相减推算总数。

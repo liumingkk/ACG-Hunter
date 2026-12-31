@@ -30,6 +30,8 @@ def check(name, data):
         or any(p.endswith((" ", ".")) for p in name.split("/"))
         or path.is_absolute()
         or ".." in path.parts
+        or path.suffix.lower()
+        in {".dll", ".exe", ".pyd", ".so", ".dylib", ".node", ".whl", ".zip", ".msi", ".tgz"}
         or DENY.search(name)
         or PATTERN.search(data)
         or ASSIGNMENT.search(data)

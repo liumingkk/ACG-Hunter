@@ -2,7 +2,7 @@
 
 [English](docs/en/README.md) · [日本語](docs/ja/README.md) · [操作指南](docs/zh-CN/guide.md) · [架构](docs/architecture.md) · [安全说明](SECURITY.md)
 
-**RC3（2.0.0rc3）** 支持终端、MCP 和 WorkBuddy。公开检索直接请求后端，无需启动浏览器。此版本增加了可选的联网验收、Pixiv 作品筛选和跨进程限流保护。
+**RC4（2.0.0rc4）** 支持终端、MCP 和 WorkBuddy。公开检索直接请求后端，无需启动浏览器。查中文电视动画用 `--type anime` 优先定位动画分条。指定 `--fail-fast` 后，综合查询串行执行，在首次失败或未命中时停止。用法和边界见[验收指南](docs/zh-CN/acceptance.md)和[公开前审查](compliance/PUBLIC_REVIEW.md)。
 
 ## 五分钟上手
 
@@ -38,7 +38,7 @@ Pixiv 搜索插画（`illust`）、漫画（`manga`）、小说（`novel`）时�
 
 本地配置可用 `acgh config backup mine.acgh-backup.json` 备份。恢复前先用 `acgh config restore mine.acgh-backup.json` 预览。见[配置指南](docs/zh-CN/guide.md)。
 
-## RC3 联网验收
+## RC4 联网验收
 
 Google 网页直连可能要求 JavaScript。配置 Serper 可独立检索官网，可能消耗额度。遇到限流时，查看 [剩余等待时间](docs/zh-CN/guide.md#检索限流)，其他可用来源仍会返回候选。
 

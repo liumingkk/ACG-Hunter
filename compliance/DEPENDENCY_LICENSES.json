@@ -173,7 +173,7 @@
     "version": "312",
     "group": "mcp",
     "declared": "PSF",
-    "evidence": "Wheel METADATA and component notices under dist-info/licenses"
+    "evidence": "Wheel METADATA lists PSF and eight component notices including adodbapi LGPL-2.1 and MAPIStubLibrary MIT. No single SPDX license inferred."
   },
   {
     "name": "referencing",
@@ -229,7 +229,7 @@
     "version": "2.1.3",
     "group": "media",
     "declared": "BSD",
-    "evidence": "Wheel METADATA, BSD variant unspecified"
+    "evidence": "Wheel metadata states BSD. Upstream v2.1.3 LICENSE is BSD-3-Clause. Bundled binary dependencies require separate review."
   },
   {
     "name": "mediabunny",

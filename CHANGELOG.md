@@ -1,3 +1,10 @@
+# RC4 (2.0.0rc4) — 2026-12-31
+
+- Resolve the known stale WorkBuddy loopback proxy before lookup when Windows and the iKuuu listener agree. Preserve explicit settings.
+- Prefer animation articles on Chinese Wikipedia. Report uncertain matches, preserve page IDs and verify revisions.
+- Add sequential fail-fast search across the CLI, MCP and WorkBuddy, with explicit partial results and stop reasons.
+- Add repository history checks, pre-Git source review, contribution templates and expanded third-party evidence. Public distribution remains under review.
+
 # RC3 (2.0.0rc3) — 2026-12-30
 
 - Added an offline preview and opt-in acceptance checks for public catalogues, account identity and Serper. Reports omit credentials and raw responses.

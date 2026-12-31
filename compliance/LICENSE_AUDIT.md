@@ -1,4 +1,12 @@
-# RC3 许可与依赖范围
+# RC4 许可与依赖范围
+
+RC4 未变更依赖版本。2026-12-31 核对了本机安装的两项分发物，补充 [42 项依赖记录](DEPENDENCY_LICENSES.json) 和 SBOM 的证据字段。仅对本项目源码、适配器和安装包作发行判断。外部运行时不进入四个归档。
+
+- libtorrent 2.1.3 的 [上游许可](https://github.com/arvidn/libtorrent/blob/v2.1.3/LICENSE) 包含保留版权、二进制文档声明和禁止背书三项 BSD 条件。上游源码按 BSD-3-Clause 记录。本机 CPython 3.12 wheel 元数据只写 BSD，无法由此确认全部静态链接组件，包级 SPDX 仍保留 NOASSERTION。
+- pywin32 312 的 METADATA 标注 PSF，并列出 8 份组件文件。核对了 adodbapi、com、MAPIStubLibrary、isapi、pythonwin、idle、Scintilla 和 win32 的声明。包括 LGPL 2.1 文本、MIT 和不同的版权声明，不能以 PSF 一项覆盖整个 wheel。保留全部文件，单独分发这些二进制前须复核各组件义务。
+- 上述结论不授权再分发外部软件。构建流程按归档内容拒绝常见本机二进制及嵌套安装包，新增运行时须单独审查。
+
+## RC3 基线
 
 后续检查见[公开前审查](PUBLIC_REVIEW.md)。
 

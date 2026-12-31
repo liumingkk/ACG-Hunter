@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "acg-hunter-2.0.0rc3",
-  "documentNamespace": "https://spdx.org/spdxdocs/acg-hunter-418edc48-c9b4-572b-b2bf-dfff066eca32",
+  "name": "acg-hunter-2.0.0rc4",
+  "documentNamespace": "https://spdx.org/spdxdocs/acg-hunter-f095f6db-709f-5ce0-8085-16422ef8cbd5",
   "creationInfo": {
-    "created": "2026-12-30T09:31:32Z",
+    "created": "2026-12-31T11:34:00Z",
     "creators": [
       "Tool: acg-hunter-sbom-1"
     ]
@@ -17,7 +17,7 @@
       "licenseConcluded": "NOASSERTION",
       "SPDXID": "SPDXRef-acg-hunter",
       "name": "acg-hunter",
-      "versionInfo": "2.0.0rc3",
+      "versionInfo": "2.0.0rc4",
       "downloadLocation": "NOASSERTION",
       "licenseDeclared": "Apache-2.0"
     },
@@ -534,7 +534,7 @@
       "versionInfo": "312",
       "downloadLocation": "https://pypi.org/project/pywin32/312/",
       "licenseDeclared": "NOASSERTION",
-      "comment": "mcp metadata: PSF. Wheel METADATA and component notices under dist-info/licenses",
+      "comment": "mcp metadata: PSF. Wheel METADATA lists PSF and eight component notices including adodbapi LGPL-2.1 and MAPIStubLibrary MIT. No single SPDX license inferred.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
@@ -696,7 +696,7 @@
       "versionInfo": "2.1.3",
       "downloadLocation": "https://pypi.org/project/libtorrent/2.1.3/",
       "licenseDeclared": "NOASSERTION",
-      "comment": "media metadata: BSD. Wheel METADATA, BSD variant unspecified",
+      "comment": "media metadata: BSD. Wheel metadata states BSD. Upstream v2.1.3 LICENSE is BSD-3-Clause. Bundled binary dependencies require separate review.",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",

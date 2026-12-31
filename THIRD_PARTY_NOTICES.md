@@ -4,9 +4,16 @@ The base CLI uses the Python standard library. The MCP extra installs the [Pytho
 
 Optional media setup downloads separately pinned distributions of [Node.js](https://nodejs.org/), nodejs-wheel-binaries, [Mediabunny](https://mediabunny.dev/), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [yt-dlp-ejs](https://github.com/yt-dlp/ejs) and [libtorrent](https://libtorrent.org/). Preserve their respective notices when redistributing third-party packages. Runtime binaries are not included here.
 
-RC3 uses Python’s standard-library SQLite interface for local search cooldowns. The Python interpreter and its SQLite library are supplied by the host. The dependency inventory includes build tools and optional components for multiple targets. See `compliance/LICENSE_AUDIT.md` for the scope of the review and unresolved declarations.
+RC4 uses Python’s standard-library SQLite interface for local search cooldowns. The Python interpreter and its SQLite library are supplied by the host. The dependency inventory includes build tools and optional components for multiple targets. See `compliance/LICENSE_AUDIT.md` for the scope of the review and unresolved declarations.
 
 Design references include [Ghost Downloader 3](https://github.com/XiaoYouChR/Ghost-Downloader-3) for segmented transfers and [VideoDown](https://github.com/kamiertop/videodown) for media workflows. References do not grant permission to redistribute upstream code or artwork. Review provenance, platform conditions and applicable licenses before external distribution. The Apache-2.0 grant covers original contributions within the contributors’ rights. Ghost Downloader 3 carries a [GPL v3 license file](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/LICENSE). VideoDown carries [PolyForm Strict 1.0.0](https://github.com/kamiertop/videodown/blob/main/LICENSE). These upstream works are outside the grant. See the source distribution under `compliance/` for the dependency inventory and open provenance checks.
+
+## Separate runtime notices
+
+- libtorrent 2.1.3, copyright 2003–2020 Arvid Norberg. The [source license](https://github.com/arvidn/libtorrent/blob/v2.1.3/LICENSE) has three BSD conditions. The Windows wheel metadata says BSD and does not resolve the complete license inventory for binary dependencies.
+- pywin32 312 includes component notices from Mark Hammond, Greg Stein and other contributors. Consult the eight files under the installed distribution’s `dist-info/licenses`, including adodbapi, MAPIStubLibrary and Scintilla. Preserve those notices if preparing a separate distribution.
+
+Neither distribution is bundled in ACG Hunter. Consult the original terms before redistributing any runtime.
 
 ## Reference snapshots
 

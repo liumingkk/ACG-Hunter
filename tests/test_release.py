@@ -88,6 +88,9 @@ class ReleaseTests(unittest.TestCase):
             "a.acgh-backup.json",
             "db.sqlite",
             "secrets/key",
+            "package/bin/library.DLL",
+            "vendor/module.whl",
+            "assets/archive.zip",
         ]:
             with self.assertRaises(SystemExit):
                 audit.check(name, b"")
@@ -105,6 +108,26 @@ class ReleaseTests(unittest.TestCase):
                     z.writestr("FILE", "y")
                 with self.assertRaises(ValueError):
                     audit.audit(Path(t))
+
+    def test_legacy_review(self):
+        from review_legacy import report
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            source = "def old(x):\n" + "    x=x+1\n" * 16 + "    return x\n"
+            with zipfile.ZipFile(folder / "acg-hunter-1.0.zip", "w") as z:
+                z.writestr("skills/book-download/demo.py", source)
+                z.writestr("ignored.py", "not valid python !!!")
+            ref = folder / "ref.zip"
+            with zipfile.ZipFile(ref, "w") as z:
+                z.writestr(
+                    "changed.py", source.replace("old", "other").replace("x", "y").replace("1", "2")
+                )
+            result = report(folder, [ref])
+            self.assertEqual(result["unique"], 1)
+            self.assertEqual(result["parse_errors"], 0)
+            self.assertEqual(result["upstream"][0]["exact"], 0)
+            self.assertEqual(result["upstream"][0]["functions"], 1)
 
     def test_git_snapshot(self):
         with tempfile.TemporaryDirectory() as t, patch.dict(os.environ):

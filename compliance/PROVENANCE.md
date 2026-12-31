@@ -1,4 +1,8 @@
-# RC3 来源记录
+# RC4 来源记录
+
+RC4 的业务变动集中在代理选择、动画分条定位和检索停止条件。下载器与视频实现未变。通过 `git diff v2.0.0-rc.3 v2.0.0-rc.4 -- src/acg_hunter/downloaders src/acg_hunter/video` 复核。补查了 10 份早期归档及项目建仓前的上游版本，证据和边界见[公开前审查](PUBLIC_REVIEW.md)。
+
+## RC3 基线
 
 RC3 的核对范围为 `git diff v2.0.0-rc.2.1 v2.0.0-rc.3`。提交 `830e6db` 增加验收工具，`ae1129d` 调整 Pixiv 筛选，`992ad00` 增加限流处理。联网验收报告和本机账户数据保存在仓库外。限流状态使用 Python 标准库 sqlite3，未引入第三方代码包。
 

@@ -1,6 +1,6 @@
 # Development and release
 
-Use Python 3.11+, Git, uv 0.14.0 and Ruff 0.17.8. The runtime version in `src/acg_hunter/__init__.py` drives Hatchling, the CLI and the WorkBuddy manifest. RC3 uses `2.0.0rc3` for Python and `v2.0.0-rc.3` as its release tag. Branch pushes and pull requests run CI on Windows, Ubuntu and macOS 26 Intel. A manual run is available under Actions.
+Use Python 3.11+, Git, uv 0.14.0 and Ruff 0.17.8. The runtime version in `src/acg_hunter/__init__.py` drives Hatchling, the CLI and the WorkBuddy manifest. RC4 uses `2.0.0rc4` for Python and `v2.0.0-rc.4` as its release tag. Branch pushes and pull requests run CI on Windows, Ubuntu and macOS 26 Intel. A manual run is available under Actions.
 
 ```sh
 uv sync --locked --extra mcp
