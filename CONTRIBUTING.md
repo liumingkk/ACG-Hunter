@@ -12,6 +12,14 @@ python scripts/sbom.py --check
 
 Tests use temporary settings and synthetic responses. Windows users with the separate media runtime can pass `--video` to `scripts/check.py`. Never use real credentials, private responses or paid searches as fixtures. Keep MCP read-only. Test schema and adapter changes together.
 
+## Before a pull request
+
+Start a focused branch from the current base. Use a synthetic regression case to reproduce the issue, then test the affected CLI, MCP schema and WorkBuddy adapter. Describe any account writes, quota use, external programs or proxy changes. Keep personal data and binaries out of fixtures. Send sensitive reports privately following [SECURITY.md](SECURITY.md).
+
+Contribute only work you can offer under the project terms. For every external snippet, asset, dataset or adaptation, record its origin, revision, file, terms, modifications and permissions in [the provenance record](compliance/PROVENANCE.md). Keep required notices. Flag unclear rights for review before including material in a patch. Check the email in your Git author settings before committing.
+
+For a public release review, use a full clone with all branch and tag refs fetched. Run `python -B scripts/audit_history.py` and review any findings locally. A private author address triggers review. Avoid printing a flagged object in shared logs. Follow the [review checklist](compliance/PUBLIC_REVIEW.md) for source comparisons and outstanding decisions.
+
 ## Provider acceptance
 
 Run `python -B scripts/acceptance.py` from a checkout to preview the public checks offline. Use `--live` for actual requests and `--report ../acceptance-01.json` for a new report. Identity checks and the paid Serper check require explicit selection with `--only`. Keep live runs separate from CI. See the [acceptance guide](docs/zh-CN/acceptance.md).

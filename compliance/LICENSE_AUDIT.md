@@ -1,5 +1,7 @@
 # RC3 许可与依赖范围
 
+后续检查见[公开前审查](PUBLIC_REVIEW.md)。
+
 项目权利人选择 [Apache-2.0](../LICENSE) 用于可授权的原创部分。第三方组件仍保留各自条款。同步核对 [NOTICE](../NOTICE)、[第三方说明](../THIRD_PARTY_NOTICES.md) 和[来源记录](PROVENANCE.md)。
 
 [清单](DEPENDENCY_LICENSES.json) 固定名称、版本、分组和上游声明。核对时间为 2026-12-30（北京时间）。[SPDX 2.3](SBOM.spdx.json) 记录本项目及以下依赖，按包列出，无文件级分析。它覆盖多个目标环境，单台机器通常只安装其中一部分。

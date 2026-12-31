@@ -1,0 +1,36 @@
+# 公开前审查记录
+
+**结论为暂缓公开。** 本轮覆盖 RC1 至修复提交 `58b0d39` 的本地全部可达历史，包括诊断分支。RC1 以前缺少逐次提交和最初参考的上游版本。现有证据适合定位复核范围，无法单独证明完整权属。
+
+## 历史和凭据
+
+- 本地仓库为完整克隆。核对远端分支和标签后，首次扫描包含 10 个提交、3 个附注标签对象、206 个文件对象、117 条不同路径。第四个标签为轻量标签。提交和附注标签的邮箱均属于脱敏域。
+- 首次命中 6 个历史文件对象，均是三个测试文件中的固定无效代理或网址。逐一核实后，例外仅匹配指定测试路径中的一处完整样例。跨路径复用、出现两次或示例内容变化仍报告。复扫未发现其余规则命中。
+- 工具检查路径、引用名、提交和标签元数据、可达文件内容。输出只含计数、规则和对象短 ID 或序号。模式扫描可能漏掉未知格式、编码或压缩内容。不可达对象、平台日志、附件、旧备份、聊天记录与本机安装不在扫描范围内。
+- 发布前重新获取全部分支和标签，确认远程引用已同步，在完整克隆运行 `python -B scripts/audit_history.py`。非零退出需人工查明原因。检查托管平台的运行日志、构建产物和发行附件。所有已在外部明文分享的密钥需在服务商处轮换，再核对凭据库和环境覆盖值。切勿把真实值写入测试或审查记录。
+
+## 参考实现核对
+
+| 上游固定快照 | 检查范围 | 本地实现与证据 |
+| --- | --- | --- |
+| [Ghost Downloader 3](https://github.com/XiaoYouChR/Ghost-Downloader-3/tree/8459b75a3f31) · [GPL v3 文本](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/8459b75a3f31/LICENSE) | 475 份不同的非空源码，重点抽查 `features/http_pack/task.py` 中的 HTTP 分段任务 | `downloaders/transfer.py` 使用标准库 Range 探测、分块检查点和合并发布，`queue.py` 管理 SQLite 队列。上游采用 HttpSubworker 等任务对象。仍需追溯 RC1 前分段、重试和续传代码来源。 |
+| [VideoDown](https://github.com/kamiertop/videodown/tree/041eb2c7730a) · [PolyForm Strict 1.0.0](https://github.com/kamiertop/videodown/blob/041eb2c7730a/LICENSE) | 284 份不同的非空源码，检查 Go 平台下载模块和 YouTube 目录 | `video/platforms.py` 处理站点请求，`yt_extract.py.worker` 调用外置提取器，`mux.cjs` 调用 Mediabunny。根许可排除分发、修改及基于该软件创作新作品的授权。逐项核对接口映射、错误分支和转换逻辑的形成过程，另查内含组件条款。 |
+
+以 `58b0d39` 为基线，比较本地全部引用在 src、tests、integrations、scripts 下的 124 份非空历史代码对象，包含 Python、worker 和 CJS。两组均未发现完全相同的文件或连续 8 行规范化相同的代码。规范化只删除空白，跳过不足 3 字节的行。注释会参与比较。不同语言的移植、变量改名、短片段、未取到的历史版本以及资源文件都可能漏检。无法据此证明独立创作，也没有依据将某个模块直接认定为复制品。
+
+### 复查方法
+
+仅在仓库外放置上游克隆及归档。核实克隆来源和提交，使用 Git 生成带提交注释的 ZIP。示例从项目根目录运行。工具只读源码，不安装或执行上游程序。当前分支新增审查工具后，本地对象数会随提交增长。
+
+```sh
+git -C ../Ghost-Downloader-3 archive --format=zip --output=../ghost.zip 8459b75a3f31 -- LICENSE '*.py' '*.kt' '*.ts'
+git -C ../videodown archive --format=zip --output=../video.zip 041eb2c7730a -- LICENSE '*.go' '*.js' '*.cjs'
+python -B scripts/compare_sources.py ../ghost.zip ../video.zip
+```
+
+## 公开决定前
+
+- [ ] 维护者补齐 RC1 之前的原始脚本、形成过程及贡献授权，特别是上述两个下载模块、别名表、技能文本和图像。发现无法确认权限的具体片段后，先隔离，再获授权或按独立规格重写。当前树和历史版本分别复核。
+- [ ] 按[依赖记录](LICENSE_AUDIT.md)确认 pywin32、libtorrent 许可范围和二进制分发边界。复核第三方通知及自有素材。保持外部运行时与发行包分离。
+- [ ] 完成外泄凭据轮换、托管平台记录检查和最终分支历史扫描。若发现真实凭据，先撤销，再制定历史清理方案。
+- [ ] 对拟公开提交重新检查 CI、来源、归档与清洁安装。维护者单独决定是否更改仓库可见性。
