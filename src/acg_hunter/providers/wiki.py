@@ -154,13 +154,89 @@ def compact(value):
     return re.sub(r"[\W_]+", "", normalize("NFKC", value)).casefold()
 
 
-def search(lang, term, limit, kind=None, context="", aliases=()):
+ANIME_SUFFIX = re.compile(r"\s*[(（](?:電視|电视|TV)?(?:動畫|动画)[)）]$", re.I)
+
+
+def anime_titles(term):
+    base = ANIME_SUFFIX.sub("", term.strip()).strip()
+    if not base or "|" in base or "#" in base:
+        raise ValueError("请指定一个有效的动画作品名")
+    return "|".join([base + " (" + s + ")" for s in ("電視動畫", "电视动画", "動畫", "动画")] + [base])
+
+
+def anime_pages(data):
+    pages = [
+        p
+        for p in data["query"]["pages"]
+        if p.get("ns") == 0
+        and "pageid" in p
+        and not p.get("missing")
+        and not p.get("invalid")
+        and "disambiguation" not in p.get("pageprops", {})
+    ]
+
+    def priority(page):
+        suffix = ANIME_SUFFIX.search(page["title"])
+        if not suffix:
+            return 2
+        return 0 if re.search("電視|电视|TV", suffix.group(), re.I) else 1
+
+    return sorted(pages, key=priority)
+
+
+def anime_search(term, limit):
+    data = request(
+        "zh",
+        action="query",
+        titles=anime_titles(term),
+        redirects=1,
+        converttitles=1,
+        prop="description|info|pageprops",
+        inprop="url",
+        ppprop="disambiguation|wikibase_item",
+    )
+    rows = anime_pages(data)
+    if rows and ANIME_SUFFIX.search(rows[0]["title"]):
+        rows = [row for row in rows if ANIME_SUFFIX.search(row["title"])]
+    entries = [
+        dict(
+            title=p["title"],
+            page_id=p["pageid"],
+            url=p["canonicalurl"],
+            description=p.get("description"),
+            wikidata=p.get("pageprops", {}).get("wikibase_item"),
+            disambiguation=False,
+            snippet="",
+            anime_subpage=bool(ANIME_SUFFIX.search(p["title"])),
+        )
+        for p in rows[:limit]
+    ]
+    result = dict(query=term, intent="subject", media_type="anime", count=len(entries), results=entries)
+    if entries and not entries[0]["anime_subpage"]:
+        result["status"] = "unconfirmed"
+        result["warning"] = "未定位独立动画分条，须核对主条目动画章节"
+    return result
+
+
+def search(lang, term, limit, kind=None, context="", aliases=(), *, media_type=None, fail_fast=False):
+    if (
+        lang == "zh"
+        and kind in (None, "subject")
+        and (
+            media_type == "anime"
+            or (
+                not media_type
+                and re.fullmatch(r"(?:电视|電視|TV)?\s*(?:动画|動畫|anime)", context.strip(), re.I)
+            )
+        )
+    ):
+        return anime_search(term, limit)
     if kind not in ("character", "game-character"):
         return candidates(lang, term, limit, kind, context)
     work = context.strip()
     suffix = {"zh": "角色列表", "ja": "の登場人物", "en": " characters", "fr": " personnages"}[lang]
     steps = [("character", term)]
-    if work:
+    if work and not fail_fast:
         steps.extend([("work", work), ("list", work + suffix)])
     log = []
     name, series = compact(term), compact(work)
@@ -203,7 +279,7 @@ def search(lang, term, limit, kind=None, context="", aliases=()):
         eligible.sort(
             key=lambda x: compact(x["title"]) != (series if stage == "work" else compact(query))
         )
-        for row in eligible[:2]:
+        for row in eligible[: 1 if fail_fast else 2]:
             parsed = request(
                 lang, action="parse", pageid=row["page_id"], prop="text|revid", disableeditsection=1
             )["parse"]
@@ -243,6 +319,9 @@ def sections(lang, revision):
 def read(args):
     lang = args.lang
     target = {"pageids": args.page_id} if args.page_id else {"titles": args.title}
+    anime = lang == "zh" and getattr(args, "type", None) == "anime" and not args.page_id
+    if anime:
+        target = {"titles": anime_titles(args.title), "exlimit": 5}
     data = request(
         lang,
         action="query",
@@ -257,9 +336,15 @@ def read(args):
         lllimit=500,
     )
     query = data["query"]
-    if len(query["pages"]) != 1:
-        raise ValueError("请每次指定一个有效条目")
-    page = query["pages"][0]
+    if anime:
+        pages = anime_pages(data)
+        if not pages:
+            raise ValueError("未找到可核对的动画条目")
+        page = pages[0]
+    else:
+        if len(query["pages"]) != 1:
+            raise ValueError("请每次指定一个有效条目")
+        page = query["pages"][0]
     if page.get("missing") or page.get("invalid") or page.get("ns") != 0:
         raise ValueError("找不到对应的百科正文，请在同一语种重新搜索")
     rev = page["lastrevid"]
@@ -276,6 +361,10 @@ def read(args):
             item["lang"]: item["title"] for item in page.get("langlinks", []) if item["lang"] in LANGS
         },
     }
+    if anime:
+        result["anime_subpage"] = bool(ANIME_SUFFIX.search(page["title"]))
+        if not result["anime_subpage"]:
+            result["warning"] = "未定位独立动画分条，须在主条目中核对动画章节和制作信息"
     if query.get("redirects"):
         result["redirects"] = query["redirects"]
     if args.revision is not None and rev != args.revision:
@@ -351,6 +440,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     find = commands.add_parser("search", help="搜索候选条目")
     find.add_argument("term")
+    find.add_argument("--fail-fast", action="store_true")
     find.add_argument("--alias", action="append", default=[])
     find.add_argument("--limit", type=int, default=5)
     find.add_argument("--kind", choices=HINTS, help="检索意图，用于候选排序，仍需核对正文")
@@ -366,12 +456,24 @@ def main():
     article.add_argument("--offset", type=int, default=0)
     article.add_argument("--chars", type=int, default=4000)
     for p in (find, article):
+        p.add_argument("--type", choices=["anime"], help="中文作品优先定位动画分条")
         p.add_argument("--lang", choices=LANGS, required=True)
     args = parser.parse_args()
     if args.command == "search":
         if not args.term.strip() or not 1 <= args.limit <= 20:
             parser.error("请提供关键词，--limit 范围是 1 到 20")
-        output = search(args.lang, args.term.strip(), args.limit, args.kind, args.context, args.alias)
+        if args.type and args.kind not in (None, "subject"):
+            parser.error("--type 仅限作品")
+        output = search(
+            args.lang,
+            args.term.strip(),
+            args.limit,
+            args.kind,
+            args.context,
+            args.alias,
+            media_type=args.type,
+            fail_fast=args.fail_fast,
+        )
     else:
         if args.find is not None and not args.find.strip():
             parser.error("--find 关键词不能为空")
@@ -388,6 +490,10 @@ def main():
         output = read(args)
     output.update(lang=args.lang, checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     print(json.dumps(output, ensure_ascii=False, indent=2))
+    if getattr(args, "fail_fast", False) and (
+        not output["results"] or output.get("status") == "unconfirmed"
+    ):
+        sys.exit(1)
 
 
 def entry():

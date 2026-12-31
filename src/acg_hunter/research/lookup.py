@@ -72,11 +72,29 @@ def lookup(args):
     stage = args.stage
     auto = stage == "auto"
     result = {"stage": stage}
+    strict = getattr(args, "fail_fast", False)
+
+    def stopped(name):
+        row = result[name]
+        if not strict:
+            return False
+        failed = row["status"] not in ("ok", "candidates", "empty", "unconfirmed")
+        if row["status"] in ("ok", "candidates") and (row.get("items") or row.get("results")):
+            return False
+        result.update(
+            stopped_at=name,
+            next="check_source_error" if failed else "empty",
+            checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        )
+        return True
+
     is_role = args.kind in ("character", "game-character")
     zh = args.zh_term or (args.wiki_term if args.lang == "zh" else None)
     if auto or stage == "official":
         title = args.official_term or (args.context.strip() if is_role else "") or args.keyword
         result["official"] = source(lambda: official(title, args.limit), "items")
+        if stopped("official"):
+            return result
     if auto or stage == "primary":
 
         def bg():
@@ -85,30 +103,52 @@ def lookup(args):
         def moe():
             return moegirl.search(zh or args.keyword, args.limit)
 
-        if args.subject_id and not zh:
-            b = source(bg, "items")
-            zh = b.get("identity", {}).get("display")
+        if strict or (args.subject_id and not zh):
+            result["bangumi"] = b = source(bg, "items")
+            if stopped("bangumi"):
+                return result
+            if args.subject_id and not zh:
+                zh = b.get("identity", {}).get("display")
             m = source(moe, "items")
         else:
             b, m = pair((bg, "items"), (moe, "items"))
         result.update(bangumi=b, moegirl=m)
         if b.get("identity"):
             result["identity"] = b["identity"]
+        if stopped("moegirl"):
+            return result
     if auto or stage == "secondary":
         names = list(dict.fromkeys(result.get("identity", {}).get("names", []) + args.alias))
 
         def wp():
             return wiki.search(
-                args.lang, args.wiki_term or args.keyword, args.limit, args.kind, args.context, names
+                args.lang,
+                args.wiki_term or args.keyword,
+                args.limit,
+                args.kind,
+                args.context,
+                names,
+                media_type=getattr(args, "type", None),
+                fail_fast=strict,
             )
 
         def bd():
             if is_role and (args.zh_work or args.context.strip()):
-                return baike.search_role(zh or args.keyword, args.zh_work or args.context, names)
+                return baike.search_role(
+                    zh or args.keyword, args.zh_work or args.context, () if strict else names
+                )
             return baike.search(zh or args.keyword)
 
-        w, d = pair((wp, "results"), (bd, "items"))
-        result.update(wikipedia=w, baidu_baike=d)
+        if strict:
+            result["wikipedia"] = source(wp, "results")
+            if stopped("wikipedia"):
+                return result
+            result["baidu_baike"] = source(bd, "items")
+            if stopped("baidu_baike"):
+                return result
+        else:
+            w, d = pair((wp, "results"), (bd, "items"))
+            result.update(wikipedia=w, baidu_baike=d)
     sources = [
         result[k] for k in ("official", "bangumi", "moegirl", "wikipedia", "baidu_baike") if k in result
     ]
@@ -122,7 +162,9 @@ def lookup(args):
                 s.strip() for s in (args.keyword, args.wiki_term, zh, args.context) if s and s.strip()
             )
         )
-        result["google"] = google(query, args.lang, args.limit)
+        result["google"] = google(query, args.lang, args.limit, allow_news=not strict)
+        if stopped("google"):
+            return result
         result["next"] = "google"
     elif hits:
         result["next"] = "verify_candidates"
@@ -141,6 +183,7 @@ def entry():
     p.add_argument("keyword", help="Bangumi 检索词，默认也用于维基百科")
     p.add_argument("--kind", choices=bangumi.KINDS, default="subject")
     p.add_argument("--lang", choices=wiki.LANGS, default="zh")
+    p.add_argument("--fail-fast", action="store_true", help="串行查询，首个失败或无结果即停止")
     p.add_argument("--type", choices=bangumi.TYPES, help="仅作品搜索接受媒体分类")
     p.add_argument("--wiki-term", help="维基百科对应语种名称")
     p.add_argument("--context", "--work", default="", help="维基限定词，如原作、职务、场馆所在城市")
@@ -178,8 +221,10 @@ def entry():
         p.error("名称不能为空")
     output = lookup(args)
     print(json.dumps(output, ensure_ascii=False, indent=2))
-    failed = output["next"] == "check_source_error" or (
-        output["next"] == "google" and output["google"]["status"] not in ("ok", "news_only")
+    failed = (
+        "stopped_at" in output
+        or output["next"] == "check_source_error"
+        or (output["next"] == "google" and output["google"]["status"] not in ("ok", "news_only"))
     )
     sys.exit(1 if failed else 0)
 

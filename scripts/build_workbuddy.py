@@ -55,7 +55,7 @@ def build(folder):
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[{level}]/'lib'))
 from acg_hunter.cli import main
-raise SystemExit(main(['{command}',*sys.argv[1:]]))
+raise SystemExit(main(['{command}',*sys.argv[1:]], workbuddy=True))
 """
             write_entry(z, "acg-hunter/" + name + ".py", launcher)
         for folder, service, script in [

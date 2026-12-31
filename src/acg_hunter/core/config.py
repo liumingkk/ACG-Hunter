@@ -32,7 +32,32 @@ def config_path():
     return Path(os.environ.get("ACGH_CONFIG") or data_dir() / "config.toml")
 
 
-def settings():
+def workbuddy_proxy():
+    """Resolve a known stale launcher proxy before the first request, without probing."""
+    from subprocess import SubprocessError
+    from urllib import request
+
+    from acg_hunter.proxy.vpn_status import local_status
+
+    inherited = request.getproxies_environment()
+    stale = {"http://127.0.0.1:4818", "http://localhost:4818"}
+    affected = [k for k in ("http", "https", "all") if k in inherited]
+    if not affected or any(inherited[k].rstrip("/").lower() not in stale for k in affected):
+        return
+    try:
+        system = request.getproxies_registry()
+        proxy = system.get("https")
+        if not proxy or system.get("http") != proxy:
+            return
+        state = local_status()
+        if state["proxy_owned_by_core"] and state["proxy_http"] == proxy:
+            for key in affected:
+                os.environ[key + "_proxy"] = proxy
+    except (OSError, SubprocessError, ValueError, KeyError):
+        return
+
+
+def settings(*, workbuddy=False):
     path = config_path()
     raw = tomllib.loads(path.read_text("utf-8-sig")) if path.is_file() else {}
     if raw.keys() - {"proxy", "vault", "limit"}:
@@ -43,7 +68,10 @@ def settings():
         if os.environ["ACGH_VAULT"] not in ("0", "1"):
             raise ValueError("ACGH_VAULT must be 0 or 1")
         raw["vault"] = os.environ["ACGH_VAULT"] == "1"
-    return validate(raw)
+    cfg = validate(raw)
+    if workbuddy and os.name == "nt" and "proxy" not in raw:
+        workbuddy_proxy()
+    return cfg
 
 
 def validate(raw):

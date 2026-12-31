@@ -45,10 +45,20 @@ def server(personal=False):
 
     @register
     def search_acg(
-        keyword: str, kind: str = "subject", work: str = "", lang: str = "zh", limit: int = 5
+        keyword: str,
+        kind: str = "subject",
+        work: str = "",
+        lang: str = "zh",
+        limit: int = 5,
+        media_type: str | None = None,
+        fail_fast: bool = False,
     ) -> dict:
-        """Cross-check public ACGN candidates. May use configured Google search quota."""
-        return api.search(keyword, kind, lang, work, limit)
+        """Cross-check public ACGN candidates. May consume Google search quota.
+
+        Set media_type="anime" for animation. Use fail_fast=true to stop on the first
+        error or miss. Do not retry a stopped search.
+        """
+        return api.search(keyword, kind, lang, work, limit, media_type=media_type, fail_fast=fail_fast)
 
     @register
     def search_bangumi(keyword: str, kind: str = "subject", limit: int = 5) -> dict:

@@ -29,6 +29,10 @@ class McpTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(len(tools), 9 if private else 7)
                 self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
                 self.assertEqual("get_pixiv_bookmarks" in {t.name for t in tools}, private)
+                search = next(t for t in tools if t.name == "search_acg")
+                fields = search.inputSchema["properties"]
+                self.assertIn("media_type", fields)
+                self.assertIs(fields["fail_fast"]["default"], False)
                 pixiv = next(t for t in tools if t.name == "search_pixiv")
                 option = pixiv.inputSchema["properties"]["no_ai"]
                 self.assertEqual(option["type"], "boolean")

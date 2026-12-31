@@ -34,7 +34,7 @@ SPECIAL = ["doctor", "search", "character", "person", "aliases", "dmhy", "downlo
 
 def emit(row):
     print(json.dumps(row, ensure_ascii=False, indent=2))
-    return int(row.get("status") == "error")
+    return int(row.get("status") == "error" or bool(row.get("stopped_at")))
 
 
 def doctor():
@@ -65,6 +65,7 @@ def query(cmd, args):
         p.set_defaults(kind=cmd)
     p.add_argument("--lang", choices=api.wiki.LANGS, default="zh")
     p.add_argument("--work", "--context", default="")
+    p.add_argument("--fail-fast", action="store_true", help="Stop at the first failure or miss")
     p.add_argument("--type", dest="media_type", choices=api.bangumi.TYPES)
     p.add_argument("--limit", type=int, default=settings().limit)
     p.add_argument("--subject-id", type=int)
@@ -133,7 +134,7 @@ def execute(argv):
         sys.argv = old
 
 
-def main(argv=None):
+def main(argv=None, *, workbuddy=False):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
@@ -143,7 +144,7 @@ def main(argv=None):
             from .core.backup import dispatch
 
             return emit(dispatch(args[1:]))
-        configure_network(settings())
+        configure_network(settings(workbuddy=workbuddy))
         return execute(args)
     except HTTPError as e:
         return emit(dict(status="error", http=e.code))

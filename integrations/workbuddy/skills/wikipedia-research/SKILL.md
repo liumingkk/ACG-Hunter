@@ -7,6 +7,10 @@ description: 用 Wikipedia MCP 和公开 API 检索中日英法维基百科。�
 
 遵循[专家检索顺序](../../agents/acg-hunter.md)，在官网、Bangumi 和萌娘百科后与百度百科同级查证。仅指定维基百科时直接用本技能的 API 或只读 MCP。禁止模拟或操作浏览器。中文、日文、英文、法文分别为 `zh/ja/en/fr`。
 
+## 动画分条和停止条件
+
+查中文电视动画时，search 和 read 都加 `--type anime`。一次请求同时解析简繁动画分条和主标题。优先核对分条的制作信息，如 `read "葬送的芙莉莲" --lang zh --type anime --find MADHOUSE`。若仅返回主条目，核对动画章节后才能采信。显式 page-id 始终优先。用户要求失败即停时，search 加 `--fail-fast`，失败或未命中即结束，禁止换词或更换网络重试。
+
 ## 角色译名归一化
 
 按[专家规则](../../agents/acg-hunter.md)先确定作品和版本。综合查询用 `--subject-id` 传 Bangumi 作品编号，结合角色表、原名和别名确定身份。限定单站时只使用本站脚本和有来源的别名。

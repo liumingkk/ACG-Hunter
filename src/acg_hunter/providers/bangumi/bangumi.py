@@ -202,7 +202,7 @@ def search(args):
     if entity == "character":
         sid = getattr(args, "subject_id", None)
         hits = identities(result["items"], term, sid)
-        for ident, names in EXTRA.items():
+        for ident, names in () if getattr(args, "fail_fast", False) else EXTRA.items():
             if any(norm(term) == norm(n) for n in names) and not any(
                 h["id"] == int(ident) for h in hits
             ):

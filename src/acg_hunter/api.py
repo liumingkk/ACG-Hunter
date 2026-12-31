@@ -63,7 +63,10 @@ def search(
     zh_work=None,
     alias=(),
     media_type=None,
+    fail_fast=False,
 ):
+    if type(fail_fast) is not bool:
+        raise ValueError("fail_fast must be boolean")
     keyword = keyword.strip()
     if (
         not 1 <= len(keyword) <= 160
@@ -103,6 +106,7 @@ def search(
         zh_work=zh_work,
         alias=list(dict.fromkeys(names)),
         type=media_type,
+        fail_fast=fail_fast,
     )
     data = lookup(args)
     items = [asdict(row) for row in candidates(data)]
@@ -125,7 +129,13 @@ def search(
         },
         items=items,
         identity=data.get("identity"),
+        **(
+            {"warning": data["wikipedia"]["warning"]}
+            if data.get("wikipedia", {}).get("warning")
+            else {}
+        ),
         next=data["next"],
+        **({"stopped_at": data["stopped_at"]} if "stopped_at" in data else {}),
         checked_at=data["checked_at"],
     )
 
