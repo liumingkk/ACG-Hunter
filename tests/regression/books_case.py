@@ -155,10 +155,23 @@ with tempfile.TemporaryDirectory() as folder:
             chapter={"hash": "ab12", "data": ["1.jpg", "2.jpg", "3.jpg"]},
         )
 
-    import base64
+    import struct
+    import zlib
 
-    png = base64.b64decode(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+    def chunk(kind, payload):
+        return (
+            struct.pack(">I", len(payload))
+            + kind
+            + payload
+            + struct.pack(">I", zlib.crc32(kind + payload))
+        )
+
+    # One grayscale pixel, generated here without a third-party image fixture.
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(b"\x00\x80"))
+        + chunk(b"IEND", b"")
     )
     count = []
 

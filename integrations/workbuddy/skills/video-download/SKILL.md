@@ -39,4 +39,4 @@ python -B -X utf8 $v save $url --quality 1080 --dest $dest --authorized
 
 ## 环境与来源
 
-Windows x64，Python 3.11 以上及 pip。首次迁移到其他机器时运行 `python -B .\scripts\setup_runtime.py`，再运行 doctor。依赖按固定版本和哈希安装至 `%LOCALAPPDATA%\WorkBuddy\acg-hunter\runtime\video-1.9.0`，不改系统 PATH。插件包不附带第三方二进制。运行时使用 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 yt-dlp-ejs 解析 YouTube，Node.js 运行 [Mediabunny](https://mediabunny.dev/) 进行本地封装和检查。参考 [VideoDown](https://github.com/kamiertop/videodown) 的分 P、分享链接和画质选择流程，独立实现，未包含其源代码。
+Windows x64，Python 3.11 以上及 pip。首次迁移到其他机器时运行 `python -B .\scripts\setup_runtime.py`，再运行 doctor。依赖按固定版本和哈希安装至 `%LOCALAPPDATA%\WorkBuddy\acg-hunter\runtime\video-1.9.0`，不改系统 PATH。插件包不附带第三方二进制。运行时使用 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 yt-dlp-ejs 解析 YouTube，Node.js 运行 [Mediabunny](https://mediabunny.dev/) 进行本地封装和检查。参考 [VideoDown](https://github.com/kamiertop/videodown) 的分 P、分享链接和画质选择流程，参考项目受其自身许可约束，不随本插件分发。

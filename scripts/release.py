@@ -63,14 +63,7 @@ def build(commit, work, uv):
         manifest = json.loads(z.read("acg-hunter/.codebuddy-plugin/plugin.json"))
         if manifest["version"] != semver(version):
             raise ValueError("WorkBuddy version mismatch")
-    with zipfile.ZipFile(out / f"acg_hunter-{version}-py3-none-any.whl") as z:
-        for filename in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
-            if (
-                z.read(f"acg_hunter-{version}.dist-info/licenses/{filename}")
-                != (root / filename).read_bytes()
-            ):
-                raise ValueError("Wheel license mismatch")
-    audit(out)
+    audit(out, root)
     shutil.copyfile(root / "compliance/SBOM.spdx.json", out / "SBOM.spdx.json")
     return out, {k: digest(out / k) for k in sorted(archives | {"SBOM.spdx.json"})}
 

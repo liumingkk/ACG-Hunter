@@ -1,5 +1,6 @@
 """Reject common credential leaks and user state in distributable archives."""
 
+import hashlib
 import re
 import stat
 import sys
@@ -32,6 +33,8 @@ def check(name, data):
         or ".." in path.parts
         or path.suffix.lower()
         in {".dll", ".exe", ".pyd", ".so", ".dylib", ".node", ".whl", ".zip", ".msi", ".tgz"}
+        or "avatars" in (part.casefold() for part in path.parts)
+        or b"\x00" in data
         or DENY.search(name)
         or PATTERN.search(data)
         or ASSIGNMENT.search(data)
@@ -47,16 +50,46 @@ def unique(seen, name):
     seen.add(key)
 
 
-def audit(folder):
+NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md")
+APACHE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+
+def verify_notices(archive, entries, root):
+    """Check distribution-specific locations, allowing only checkout line-ending differences."""
+    if archive.suffix == ".whl":
+        prefix = "-".join(archive.name.split("-")[:2]) + ".dist-info/licenses"
+    elif archive.name.endswith(".tar.gz"):
+        prefix = archive.name.removesuffix(".tar.gz")
+    elif archive.name.endswith("-source.zip"):
+        prefix = "ACG-Hunter"
+    else:
+        prefix = "acg-hunter"
+    for name in NOTICES:
+        actual = entries.get(f"{prefix}/{name}", b"").replace(b"\r\n", b"\n")
+        expected = (root / name).read_bytes().replace(b"\r\n", b"\n")
+        if not actual.strip() or actual != expected:
+            raise ValueError(f"Missing or modified {name} in {archive.name}")
+        if name == "LICENSE" and hashlib.sha256(actual).hexdigest() != APACHE_SHA256:
+            raise ValueError("Review change to Apache-2.0 license text")
+
+
+def audit(folder, root=ROOT):
     count = 0
     for f in sorted(folder.iterdir()):
         seen = set()
+        notices = {}
+
+        def inspect(name, data):
+            check(name, data)
+            if PurePosixPath(name).name in NOTICES:
+                notices[name] = data
+
         if f.name.endswith(".tar.gz"):
             with tarfile.open(f) as ar:
                 for member in ar:
                     unique(seen, member.name)
                     if member.isfile():
-                        check(member.name, ar.extractfile(member).read())
+                        inspect(member.name, ar.extractfile(member).read())
                     elif not member.isdir():
                         raise ValueError("Unexpected link")
         elif f.suffix in (".zip", ".whl"):
@@ -65,9 +98,10 @@ def audit(folder):
                     unique(seen, entry.filename)
                     if stat.S_ISLNK(entry.external_attr >> 16):
                         raise ValueError("Unexpected link")
-                    check(entry.filename, z.read(entry))
+                    inspect(entry.filename, z.read(entry))
         else:
             continue
+        verify_notices(f, notices, root)
         count += 1
         print("Checked", f.name)
     if not count:

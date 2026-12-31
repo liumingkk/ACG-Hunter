@@ -1,5 +1,7 @@
 # RC4 来源记录
 
+维护者已确认其可授权贡献，详见[发布前权属记录](RIGHTS.md)。以下为各阶段的历史记录，未决事项以[最新检查表](PUBLIC_REVIEW.md)为准。
+
 RC4 的业务变动集中在代理选择、动画分条定位和检索停止条件。下载器与视频实现未变。通过 `git diff v2.0.0-rc.3 v2.0.0-rc.4 -- src/acg_hunter/downloaders src/acg_hunter/video` 复核。补查了 10 份早期归档及项目建仓前的上游版本，证据和边界见[公开前审查](PUBLIC_REVIEW.md)。
 
 ## RC3 基线

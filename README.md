@@ -56,4 +56,4 @@ Google 网页直连可能要求 JavaScript。配置 Serper 可独立检索官网
 
 视频依赖和 BT 引擎的自动适配面向 Windows x64。视频使用 Mediabunny 复制音视频轨道，不依赖 FFmpeg。iKuuu 客户端控制和系统凭据管理器仅支持 Windows。跨平台测试已写入 CI，其他系统上的实际兼容性以运行结果为准。
 
-当前为本地候选发布版。可授权的原创代码采用 [Apache-2.0](LICENSE)。见[许可审查](compliance/LICENSE_AUDIT.md)、[来源记录](compliance/PROVENANCE.md)和[软件物料清单](compliance/SBOM.spdx.json)。公开前仍需补齐历史来源核查。
+当前为本地候选发布版。可授权的原创代码采用 [Apache-2.0](LICENSE)。见[许可审查](compliance/LICENSE_AUDIT.md)、[来源记录](compliance/PROVENANCE.md)和[软件物料清单](compliance/SBOM.spdx.json)。维护者确认与分发范围见[权属记录](compliance/RIGHTS.md)。

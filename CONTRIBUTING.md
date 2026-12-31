@@ -35,6 +35,8 @@ uv run --no-sync python scripts/smoke_wheel.py dist/preflight --offline
 
 After verification, create the matching local tag once. For an existing tag, check it out first. Run `uv run --no-sync python scripts/release.py --out dist/verified` and `uv run --no-sync python scripts/smoke_wheel.py dist/verified --offline`. Omit `--offline` on the smoke check only when dependency downloads are intended. The smoke test installs a bare wheel, restores the locked MCP dependencies in the temporary environment, then installs the same wheel with the MCP extra and connects over stdio.
 
+Review [the maintainer declaration](compliance/RIGHTS.md) and document the provenance of new material since the reviewed baseline. All four distribution formats must include the project license, copyright notice and third-party notices matching the source. Keep local avatars and external binaries out of the tree.
+
 The release command requires a clean Git tree and checks tag identity. It exports only regular committed blobs and builds twice offline under the commit timestamp. It checks the four archives, compares SHA-256 digests and emits a package inventory, BUILD.json and SHA256SUMS.txt. Verify against a trusted copy of the manifest. Reproduction was tested with identical tools on one host. `scripts/package_source.py` requires clean HEAD. `scripts/build_workbuddy.py` alone is for development and reads working files.
 
 Review [provenance](compliance/PROVENANCE.md) and pending [licensing checks](compliance/LICENSE_AUDIT.md) before public distribution. No upload is part of the build.

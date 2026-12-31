@@ -21,4 +21,4 @@ RC4 未变更依赖版本。2026-12-31 核对了本机安装的两项分发物�
 - 构建环境共 6 项，核对了对应版本的分发元数据及 trove-classifiers 随包许可。Python、操作系统、Git、uv、Ruff 等宿主工具未纳入包级依赖图。
 - pywin32 的 PSF、libtorrent 的 BSD 缺少精确版本标识。pywin32 312 附带多份分组件许可，本机 libtorrent 2.1.3 的分发元数据目录未附独立许可文本。保留原文并将 SPDX 声明设为 NOASSERTION。所有组件的最终许可结论保留 NOASSERTION。
 
-升级时复核元数据，更新清单及 `scripts/sbom.py` 的创建时间，运行 `python scripts/sbom.py` 和 `python scripts/sbom.py --check`。公开前补齐历史权属核查、含糊的许可证版本及二进制再分发审查。
+升级时复核元数据，更新清单及 `scripts/sbom.py` 的创建时间，运行 `python scripts/sbom.py` 和 `python scripts/sbom.py --check`。后续处理见[权属记录](RIGHTS.md)和本文件的 RC4 部分。

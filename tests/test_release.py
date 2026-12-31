@@ -90,6 +90,7 @@ class ReleaseTests(unittest.TestCase):
             "secrets/key",
             "package/bin/library.DLL",
             "vendor/module.whl",
+            "acg-hunter/avatars/expert.png",
             "assets/archive.zip",
         ]:
             with self.assertRaises(SystemExit):
@@ -108,6 +109,27 @@ class ReleaseTests(unittest.TestCase):
                     z.writestr("FILE", "y")
                 with self.assertRaises(ValueError):
                     audit.audit(Path(t))
+
+    def test_notice_locations_and_contents(self):
+        for archive, prefix in [
+            ("acg_hunter-2.0.0-py3-none-any.whl", "acg_hunter-2.0.0.dist-info/licenses"),
+            ("acg_hunter-2.0.0.tar.gz", "acg_hunter-2.0.0"),
+            ("ACG-Hunter-2.0.0-source.zip", "ACG-Hunter"),
+            ("acg-hunter-workbuddy-2.0.0.zip", "acg-hunter"),
+        ]:
+            entries = {f"{prefix}/{name}": (ROOT / name).read_bytes() for name in audit.NOTICES}
+            audit.verify_notices(Path(archive), entries, ROOT)
+            for key in entries:
+                with self.subTest(archive=archive, key=key):
+                    modified = dict(entries)
+                    modified[key] = b"changed"
+                    with self.assertRaises(ValueError):
+                        audit.verify_notices(Path(archive), modified, ROOT)
+                    modified["elsewhere/" + key] = modified.pop(key)
+                    with self.assertRaises(ValueError):
+                        audit.verify_notices(Path(archive), modified, ROOT)
+        with self.assertRaises(SystemExit):
+            audit.check("assets/unknown.dat", b"a\x00b")
 
     def test_legacy_review(self):
         from review_legacy import report
